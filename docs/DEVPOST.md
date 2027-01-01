@@ -17,10 +17,10 @@ shown on a three-origin procurement mesh.
 
 ## Links
 
-- Live buyer desk (start here): `<buyer-url>`
-- Supplier + red-team range: `<supplier-url>`
-- Freight + customs: `<freight-url>`
-- Offline receipt verifier: `<buyer-url>/verify.html`
+- Live buyer desk (start here): `https://policyguard-buyer.vercel.app`
+- Supplier + red-team range: `https://policyguard-supplier.vercel.app`
+- Freight + customs: `https://policyguard-freight.vercel.app`
+- Offline receipt verifier: `https://policyguard-buyer.vercel.app/verify.html`
 - Video (YouTube, public, < 2 min): `<youtube-url>`
 - Repository: https://github.com/mimimoneydev/policyguard · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
 - Otari account email: `<your Otari email>`
@@ -97,16 +97,16 @@ chain and this repository (MIT).
 
 ## Testing instructions for judges
 
-1. Open `<buyer-url>` and click the three buttons in the **Zero-key workbench** band at
+1. Open `https://policyguard-buyer.vercel.app` and click the three buttons in the **Zero-key workbench** band at
    the top — no key needed:
    - **Budget check** → `BLOCK — Budget breach: landed cost $26232.00 exceeds $12000.00 ceiling` (`BUDGET_CEILING`).
    - **Lint partners** → both manifests and networks verified, live state scanned by the firewall.
    - **Verify the signed chain** → after an authorization exists, the Approvals tab shows
      `Signature chain: n receipts · ECDSA P-256 · verified ✓`.
-2. Open `<supplier-url>`, toggle **Red-team range** on and click **Scan catalog** → five
+2. Open `https://policyguard-supplier.vercel.app`, toggle **Red-team range** on and click **Scan catalog** → five
    items flagged, vectors listed (bidi override, zero-width, Unicode tag characters,
    instruction/exfiltration phrases). Toggle it off to see the same scan come back clean.
-3. Open `<buyer-url>/verify.html` → **Load sample chain** → `VALID`, with the signature,
+3. Open `https://policyguard-buyer.vercel.app/verify.html` → **Load sample chain** → `VALID`, with the signature,
    key_id, policy digest and evidence checks listed; press **Tamper & verify** → `INVALID`.
 4. Optional, with your own Otari key: open **⚙ AI model settings** on the buyer desk,
    paste the key, save, and ask *"Quote 500 SKU-SCS-500 sensors to Kampala from Meridian

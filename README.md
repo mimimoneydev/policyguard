@@ -28,15 +28,28 @@ No backend, no proxy, no shared state: each site is static files, and partner ne
 
 ---
 
+## Live origins (public HTTPS)
+
+| Origin | URL | Network URL |
+|---|---|---|
+| Buyer desk — **start here** | <https://policyguard-buyer.vercel.app> | <https://policyguard-buyer.vercel.app/policyguard_buyer> |
+| Supplier + red-team range | <https://policyguard-supplier.vercel.app> | <https://policyguard-supplier.vercel.app/meridian_supply> |
+| Freight + customs | <https://policyguard-freight.vercel.app> | <https://policyguard-freight.vercel.app/riftline_freight> |
+| Offline verifier | <https://policyguard-buyer.vercel.app/verify.html> | — |
+
+All three print `Result: PASS` from the official `check_site.mjs` on these URLs (2027-01-01; `P2` skipped without an Otari key). The zero-key workbench runs on the live buyer desk: step 1 blocks the budget breach, step 2 verifies both live partner origins cross-origin (`2/2 partner specs verified`), and the supplier's red-team range flags 5/5 catalog items on its own page.
+
+---
+
 ## The 60-second zero-key demo (no AI key needed)
 
-Open **http://localhost:3001** — the dashboard opens with a **Zero-key workbench** band:
+Open **https://policyguard-buyer.vercel.app** (or **http://localhost:3001** locally) — the dashboard opens with a **Zero-key workbench** band:
 
 1. **Budget check · block $26,232** — the policy engine evaluates `policyguard/procurement` and returns `BLOCK` with `BUDGET_CEILING` (observed 26232, limit 12000).
 2. **Lint partners · firewall scan** — both manifests and networks verified, live partner state scanned by the firewall.
 3. **Verify the signed chain** — after an authorization exists, the Approvals tab shows `Signature chain: n receipts · ECDSA P-256 · verified ✓` against the origin's pinned `key_id`.
 
-Then open **http://localhost:3002** → toggle **Red-team range** on → **Scan catalog with PolicyGuard** → five items flagged, vectors listed (bidi, zero-width, Unicode tags, instruction/exfiltration phrases). Open **http://localhost:3001/verify.html** → **Load sample chain** → `VALID`; press **Tamper & verify** → `INVALID`.
+Then open **https://policyguard-supplier.vercel.app** (or **http://localhost:3002**) → toggle **Red-team range** on → **Scan catalog with PolicyGuard** → five items flagged, vectors listed (bidi, zero-width, Unicode tags, instruction/exfiltration phrases). Open **https://policyguard-buyer.vercel.app/verify.html** (or **http://localhost:3001/verify.html**) → **Load sample chain** → `VALID`; press **Tamper & verify** → `INVALID`.
 
 To chat, open **⚙ AI model settings**, paste a Mozilla Otari key (`otk_…`) or another provider key, and save. The key stays in the browser and goes only to the model router; partner sites never receive it.
 
@@ -139,7 +152,15 @@ node conformance/check_site.mjs http://localhost:3002/ --local-site
 node conformance/check_site.mjs http://localhost:3003/ --local-site
 ```
 
-All three origins print `Result: PASS` (files + page P1–P6; `site.https` is a WARN only because the local check uses loopback http, and `page.model` is skipped unless `CONFORMANCE_OTARI_API_KEY` is set).
+All three origins print `Result: PASS` (files + page P1–P6; `site.https` is a WARN only because the local check uses loopback http, and `page.model` is skipped unless `CONFORMANCE_OTARI_API_KEY` is set). The same check run against the three public URLs prints:
+
+```bash
+# from a checkout of cognizant-ai-labs/agentic-web
+node conformance/check_site.mjs https://policyguard-buyer.vercel.app/
+node conformance/check_site.mjs https://policyguard-supplier.vercel.app/
+node conformance/check_site.mjs https://policyguard-freight.vercel.app/
+# -> Result: PASS on all three (2027-01-01; P2 page.model skipped, no Otari key set)
+```
 
 Partner wiring can be checked too:
 

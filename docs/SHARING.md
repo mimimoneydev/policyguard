@@ -4,8 +4,11 @@ PolicyGuard is built to be shared: one zero-dependency file that any conformant
 Open Agentic Web site can adopt, plus a spec validator and the network builder.
 
 **Status (2027-01-01):** the repository is public at
-<https://github.com/mimimoneydev/policyguard>. The two npm packages and the official-list
-PR are the remaining steps below (the PR waits for the three public origin URLs).
+<https://github.com/mimimoneydev/policyguard>; the three origins are live at
+<https://policyguard-buyer.vercel.app>, <https://policyguard-supplier.vercel.app> and
+<https://policyguard-freight.vercel.app> (Vercel team `mimi-87f7`), each `Result: PASS`
+from the official checker. The npm packages are not published yet (deferred); the PR to
+the official list is open from the fork `mimimoneydev/agentic-web`.
 
 ## What is ready to publish
 
@@ -55,17 +58,18 @@ npx policyguard-verify receipt.json --policy policy.json --trusted <key_id>
 
 or by copying the single `policy-guard.js` file.
 
-## 3 · Deploy the three public origins
+## 3 · Deploy the three public origins — done (Vercel)
 
-Deploy `sites/origin-a-buyer`, `sites/origin-b-supplier` and `sites/origin-c-freight` as
-three separate static sites on a host that serves files anonymously over HTTPS with CORS
-(Netlify, Vercel, Cloudflare Pages; each folder already carries `_headers` / `vercel.json`).
-Then point the mesh at them and rebuild:
+Live: `https://policyguard-buyer.vercel.app`, `https://policyguard-supplier.vercel.app`,
+`https://policyguard-freight.vercel.app` — three Vercel projects (`policyguard-buyer`,
+`policyguard-supplier`, `policyguard-freight`) under the `mimi-87f7` team, deployed as
+static sites from `sites/origin-*` (each folder carries `vercel.json` with the CORS and
+no-store headers). To redeploy after a change:
 
 ```bash
-npm run set-origins -- https://<buyer-host> https://<supplier-host> https://<freight-host>
-npm run build:networks
+npm run set-origins -- https://policyguard-buyer.vercel.app https://policyguard-supplier.vercel.app https://policyguard-freight.vercel.app
 npm run verify
+# then deploy each sites/origin-* folder to its Vercel project
 ```
 
 Run the official `conformance/check_site.mjs` (from cognizant-ai-labs/agentic-web) against
