@@ -9,7 +9,7 @@ around the site's own actions:
 | Layer | Functions | What it adds |
 |---|---|---|
 | Untrusted-content firewall | `scanText`, `sanitizeDeep`, `foldText` | strips bidi overrides, zero-width characters, soft hyphens, variation selectors, Unicode tag characters, HTML comments, invisible format characters and C0 controls, plus instruction-override and exfiltration phrases, from peer-supplied text **and from every tool result**; NFKC + Cyrillic/Greek confusable folding catches fullwidth and homoglyph obfuscation (`obfuscated_instruction_phrase`); returns the vectors it found |
-| Deterministic policy engine | `evaluatePolicyDocument`, `lintPolicy`, `extendPolicy`, `procurementPolicy`, `tradePolicy`, `evaluatePolicy`, `policyDigest` | a declarative, versioned policy document (`rules: [{ id, when, message }]`, conditions `{ field, op, value \| fact }`, ops `lte lt gte gt eq neq between in not_in exists truthy falsy matches not_matches starts_with ends_with`, `all` / `any` groups) evaluated with no model call, fail-closed on missing facts (`INVALID_FACT`); `lintPolicy` validates a document before you ship it; `procurementPolicy` (3 rules) and `tradePolicy` (7 rules, `extendPolicy`-composed) are ready-made examples |
+| Deterministic policy engine | `evaluatePolicyDocument`, `lintPolicy`, `extendPolicy`, `procurementPolicy`, `tradePolicy`, `logisticsPolicy`, `evaluatePolicy`, `policyDigest` | a declarative, versioned policy document (`rules: [{ id, when, message }]`, conditions `{ field, op, value \| fact }`, ops `lte lt gte gt eq neq between in not_in exists truthy falsy matches not_matches starts_with ends_with`, `all` / `any` groups) evaluated with no model call, fail-closed on missing facts (`INVALID_FACT`); `lintPolicy` validates a document before you ship it; `procurementPolicy` (3 rules), `tradePolicy` (7 rules) and `logisticsPolicy` (11 rules: weight cap, incoterm, transit window, HS format) are ready-made examples composed with `extendPolicy` |
 | Evidence- and policy-bound receipts | `createApproval({ policy, evidence })`, `verifyReceipt`, `verifyApproval`, `policyDigest`, `keyIdOf` | the signed payload carries `policy_digest` (the policy that was evaluated) and `evidence` (named partner digests/ids, e.g. the supplier quote digest and the freight route id), so a receipt proves *which policy allowed it* and *which partner document it refers to*; `key_id` is the SHA-256 thumbprint of the signing key so a verifier can pin it (`trustedKeys`) |
 | ECDSA-signed approvals | `generateSigningKey`, `exportKeyPair`, `importKeyPairJwk`, `createApproval` | signs the receipt payload with an **ECDSA P-256** key (Web Crypto) and returns the signature plus the public JWK, so anyone can verify it offline; the signer's identity is stored only as a salted digest |
 | Hash-chained audit ledger | `createApproval({ previous })`, `verifyChain` | every receipt carries `seq`, `prev_hash` and `chain_hash = SHA-256(prev_hash \| digest \| signature)`; removing, reordering or editing any receipt breaks the chain at the first bad entry (`missing_key_id`, `key_id_mismatch`, `untrusted_key`, `invalid_chain_link`, …) |
@@ -61,7 +61,8 @@ evaluatePolicyDocument(policy, facts)  // -> { allowed, verdict, reasons, findin
 lintPolicy(policy)                 // -> { ok, errors, warnings }
 extendPolicy(base, { id, rules })  // -> a new policy document composed on top of `base`
 procurementPolicy()                // -> the default budget / SLA / compliance policy document (3 rules)
-tradePolicy()                      // -> procurementPolicy + 7 trade rules (route, HS code, cargo value, reference, …)
+tradePolicy()                      // -> procurementPolicy + 4 trade rules (destination, quantity, supplier + freight evidence)
+logisticsPolicy()                  // -> tradePolicy + 4 logistics rules (weight cap, incoterm, transit window, HS format)
 policyDigest(policy)               // -> sha256 hex of the canonical policy document
 evaluatePolicy(input, ceilings)    // -> convenience wrapper: { ok, allowed, verdict, reasons, findings, ... }
 
@@ -111,7 +112,11 @@ the same checks in the browser against the same module and has a "Tamper & verif
 - **Not a network control.** Partner origins are governed by the manifest's
   `allowed_peers` / `peer_policy` and the bridge's `callerOrigins`.
 
+A runnable Node starter lives in `examples/guard-in-one-line/` (`node examples/guard-in-one-line/demo.mjs`):
+one policy, one wrapped irreversible action, a refusal that never executes, a signed receipt and a
+verified two-receipt chain.
+
 MIT licensed. Tests: `npm test` in the repository root exercises the firewall against a
-23-entry adversarial corpus, the policy engine and linter, the signature / chain / key
-pinning verification, the `policyguard-verify` CLI and the wrapper on the three reference
-sites.
+23-entry adversarial corpus, the policy engine and linter (three policy packs), the signature /
+chain / key pinning verification, the `policyguard-verify` CLI and the wrapper on the three
+reference sites. CI also verifies the sample receipt chain offline and rejects a tampered one.

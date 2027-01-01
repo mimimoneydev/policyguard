@@ -15,7 +15,7 @@ and filled in; the YouTube link is the only link still open.
    **Mozilla Otari feedback** with what actually happened.
 
 Then paste: Title, Tagline, Description, **Built With**, the five links, the
-`docs/screenshots/*.png` gallery (5 images), and the video URL. Submitting early is safe —
+`docs/screenshots/*.png` gallery (7 images), and the video URL. Submitting early is safe —
 Devpost lets you edit until Jan 11, 2027 16:00 UTC.
 
 ## Title
@@ -35,6 +35,7 @@ shown on a three-origin procurement mesh.
 - Supplier + red-team range: `https://policyguard-supplier.vercel.app`
 - Freight + customs: `https://policyguard-freight.vercel.app`
 - Offline receipt verifier: `https://policyguard-buyer.vercel.app/verify.html`
+- Use it on your site (integration page, snippet + spec-vs-layer table): `https://policyguard-buyer.vercel.app/integrate.html`
 - Video (YouTube, public, < 2 min): `<youtube-url>`
 - Repository: https://github.com/mimimoneydev/policyguard · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
 - Otari account email: `<your Otari email>`
@@ -85,7 +86,10 @@ each site's action bridge and scrubbed by the firewall; writes stay on the ownin
 with a three-step demo band (block the $26,232 order with the policy engine, lint both
 partners and scan their live state with the firewall, verify the signed chain), the
 supplier page hosts a **red-team range** that injects four attack families into the
-catalog and a one-click scan that reports the vectors, and `/verify.html` verifies any
+catalog and a one-click scan that reports the vectors; the supplier also publishes that
+corpus at `/data/redteam.json`, so the buyer's zero-key step 2 runs a **firewall
+self-test** against it cross-origin (`4/4 attack families caught and stripped`) — and
+`/verify.html` verifies any
 receipt or chain offline in the browser. The chat runs on the visitor's own key (Otari
 by default).
 
@@ -144,5 +148,9 @@ screenshot as `docs/screenshots/real-model-receipt.png`.
 
 ## Screenshots
 
-`docs/screenshots/` — buyer desk zero-key workbench, peer lint / security, approvals with
-verified chain, supplier red-team range, freight reference anchors, verifier page.
+`docs/screenshots/` — `buyer-zero-key.png` (wedge + zero-key workbench after steps 1–2,
+with the firewall self-test), `buyer-integrate.png` (the integration page: snippet,
+spec-vs-layer table, offline verification), `supplier-red-team.png` (rogue catalog, 5/5
+flagged), `freight-anchors.png` (corridors + the real-vs-demo data provenance table),
+`verify-valid.png`, `verify-tampered.png` (the offline verifier before and after a
+one-character tamper).
