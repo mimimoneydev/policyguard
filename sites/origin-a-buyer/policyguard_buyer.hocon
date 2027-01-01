@@ -25,8 +25,8 @@
     },
 
     "link_labels": {
-        "https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply": "Meridian Supply",
-        "https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight": "Riftline Freight"
+        "https://rawcdn.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply": "Meridian Supply",
+        "https://raw.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight": "Riftline Freight"
     },
 
     "commondefs": {
@@ -106,8 +106,8 @@ How to work:
                 "website_evaluate_policy_budget",
                 "website_validate_peer_spec",
                 "policy_auditor",
-                "https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply",
-                "https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight"
+                "https://rawcdn.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply",
+                "https://raw.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight"
             ]
         },
         {
