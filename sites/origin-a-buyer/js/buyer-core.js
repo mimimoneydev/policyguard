@@ -39,8 +39,8 @@ const DEFAULT_POLICY = {
 
 /** The two partner networks this orchestrator calls, by their network URLs. */
 export const PEERS = [
-  { role: 'supplier', label: 'Meridian Supply', origin: 'http://localhost:3002', base: 'http://localhost:3002', network_url: 'http://localhost:3002/meridian_supply' },
-  { role: 'freight', label: 'Riftline Freight', origin: 'http://localhost:3003', base: 'http://localhost:3003', network_url: 'http://localhost:3003/riftline_freight' },
+  { role: 'supplier', label: 'Meridian Supply', origin: 'https://policyguard-supplier.vercel.app', base: 'https://policyguard-supplier.vercel.app', network_url: 'https://policyguard-supplier.vercel.app/meridian_supply' },
+  { role: 'freight', label: 'Riftline Freight', origin: 'https://policyguard-freight.vercel.app', base: 'https://policyguard-freight.vercel.app', network_url: 'https://policyguard-freight.vercel.app/riftline_freight' },
 ];
 
 /**

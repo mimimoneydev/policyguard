@@ -7,7 +7,7 @@ import { withPolicyGuard } from '../js/policy-guard.js';
 import { getState, calculateFreightAndDuty, verifyExportCompliance } from '../js/freight-core.js';
 
 /** The buyer orchestrator origin allowed to call these reads. */
-const CALLERS = ["http://localhost:3001"];
+const CALLERS = ["https://policyguard-buyer.vercel.app"];
 
 class BridgeActions {
   static registerActions(actions) {

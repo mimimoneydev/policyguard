@@ -16,8 +16,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:3002/meridian_supply": "Meridian Supply",
-    "http://localhost:3003/riftline_freight": "Riftline Freight"
+    "https://policyguard-supplier.vercel.app/meridian_supply": "Meridian Supply",
+    "https://policyguard-freight.vercel.app/riftline_freight": "Riftline Freight"
   },
   "commondefs": {
     "replacement_strings": {
@@ -52,8 +52,8 @@
         "website_evaluate_policy_budget",
         "website_validate_peer_spec",
         "policy_auditor",
-        "http://localhost:3002/meridian_supply",
-        "http://localhost:3003/riftline_freight"
+        "https://policyguard-supplier.vercel.app/meridian_supply",
+        "https://policyguard-freight.vercel.app/riftline_freight"
       ]
     },
     {
