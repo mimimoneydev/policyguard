@@ -74,7 +74,11 @@ npm run verify
 
 Run the official `conformance/check_site.mjs` (from cognizant-ai-labs/agentic-web) against
 the three public URLs with `CONFORMANCE_OTARI_API_KEY` set, until each prints
-`Result: PASS` (including `P2`, the one real model request).
+`Result: PASS` (including `P2`, the one real model request):
+
+```bash
+CONFORMANCE_OTARI_API_KEY=otk_… npm run check:public
+```
 
 ## 4 · Register in the official list
 

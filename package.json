@@ -17,7 +17,8 @@
     "pack:check": "npm run pack:guard && npm run pack:lint",
     "sample:chain": "node scripts/make-sample-chain.mjs",
     "verify:receipt": "node packages/policy-guard/verify.mjs",
-    "e2e": "node scripts/e2e-flow.mjs"
+    "e2e": "node scripts/e2e-flow.mjs",
+    "check:public": "node scripts/check-public.mjs"
   },
   "engines": {
     "node": ">=22"

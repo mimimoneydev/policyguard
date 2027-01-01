@@ -15,13 +15,13 @@ against `cognizant-ai-labs/agentic-web`.
 ## Buyer desk (the entry to register)
 
 ```
-|https://policyguard-buyer.vercel.app|PolicyGuard| A zero-dependency security layer for conformant agentic sites — declarative policy engine, untrusted-content firewall over peer text and tool results, ECDSA P-256 signed approvals and a hash-chained audit ledger — shown on a three-origin procurement mesh: a buyer desk that calls a supplier and a freight broker only after a consent card, checks the landed cost deterministically, and records a signed, chained authorization after the visitor confirms. Zero-key workbench: policy check, peer lint, firewall scan and a red-team range run without an AI key. Layer on npm: policyguard-layer. | mimimoneydev | [Link](https://policyguard-buyer.vercel.app/policyguard_buyer.network.json) |
+|https://policyguard-buyer.vercel.app|PolicyGuard| A zero-dependency security layer for conformant agentic sites — declarative policy engine, untrusted-content firewall over peer text and tool results, ECDSA P-256 signed approvals bound to the policy digest and partner evidence, and a hash-chained audit ledger — shown on a three-origin procurement mesh: a buyer desk that calls a supplier and a freight broker only after a consent card, checks the landed cost deterministically, and records a signed, chained authorization after the visitor confirms. Zero-key workbench (no AI key): policy block, peer lint with firewall scan, chain verification and an offline receipt verifier. Source (MIT): github.com/mimimoneydev/policyguard. | mimimoneydev | [Link](https://policyguard-buyer.vercel.app/policyguard_buyer.network.json) |
 ```
 
 ## Supplier (second origin, optional but shows the mesh)
 
 ```
-|https://policyguard-supplier.vercel.app|Meridian Supply| Independent supplier node in the PolicyGuard reference mesh: catalog, stock checks, binding quotes and stock reservations, with a red-team range that injects four attack families (bidi override, zero-width obfuscation, Unicode tag characters, exfiltration phrase) so the buyer's firewall can be tested live. Reads are shared through the action bridge with the buyer origin only; the reservation is irreversible and carries an ECDSA-signed, hash-chained receipt. | mimimoneydev | [Link](https://policyguard-supplier.vercel.app/meridian_supply.network.json) |
+|https://policyguard-supplier.vercel.app|Meridian Supply| Independent supplier node in the PolicyGuard reference mesh: catalog, stock checks, binding quotes and stock reservations, plus a red-team range that flags four attack families (bidi override, zero-width obfuscation, Unicode tag characters, exfiltration phrase) in its own catalog and strips them before any partner read leaves the bridge. Reads are shared through the action bridge with the buyer origin only; the reservation is irreversible and carries an ECDSA-signed, hash-chained receipt. | mimimoneydev | [Link](https://policyguard-supplier.vercel.app/meridian_supply.network.json) |
 ```
 
 ## Freight broker (third origin, optional)

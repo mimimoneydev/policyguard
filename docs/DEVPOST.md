@@ -1,8 +1,22 @@
 # Devpost submission — text, links and testing instructions
 
-Everything below is ready to paste into the Devpost form. Fill the three public
-origin URLs, the YouTube link, the Otari email and the Devpost handle after deployment
-(`docs/SHARING.md` has the deploy steps).
+Everything below is ready to paste into the Devpost form. The three origin URLs are live
+and filled in; the YouTube link is the only link still open.
+
+## Before you press Submit (3 fields only you can fill)
+
+1. **Video** — record your own voice reading `PolicyGuard-Video-Transcript.txt` over the
+   existing 1:53 cut (or re-record the screen + voice), upload it **public** to YouTube,
+   and replace `<youtube-url>` below and in **Links**.
+2. **Otari account email** — the email on your Mozilla Otari account (the sites' default
+   router is `api.otari.ai`), replacing `<your Otari email>` in **Links** and in
+   **Mozilla Otari feedback**.
+3. **Otari feedback** — after your first real-model run, replace the template sentence in
+   **Mozilla Otari feedback** with what actually happened.
+
+Then paste: Title, Tagline, Description, **Built With**, the five links, the
+`docs/screenshots/*.png` gallery (5 images), and the video URL. Submitting early is safe —
+Devpost lets you edit until Jan 11, 2027 16:00 UTC.
 
 ## Title
 
@@ -115,8 +129,18 @@ chain and this repository (MIT).
 
 ## Mozilla Otari feedback
 
+Run this once with your Otari key before filling the two lines below:
+
+```bash
+CONFORMANCE_OTARI_API_KEY=otk_… CHROME_BIN=<chrome> npm run check:public   # P2 page.model on all three origins
+```
+
+Then run the 500-sensor flow once on <https://policyguard-buyer.vercel.app> (⚙ AI model
+settings → paste your Otari key → the prompt in **Testing instructions**) and save the
+screenshot as `docs/screenshots/real-model-receipt.png`.
+
 - Otari account email: `<your Otari email>`
-- One problem and one improvement: `<one or two sentences — e.g. what happened when you ran the multi-agent flow on the default router and what would make it easier>`
+- One problem and one improvement: `<one or two sentences from your first real run — template: "On the first multi-agent run on Otari's default router, … . It would help if … .">`
 
 ## Screenshots
 

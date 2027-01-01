@@ -162,6 +162,13 @@ node conformance/check_site.mjs https://policyguard-freight.vercel.app/
 # -> Result: PASS on all three (2027-01-01; P2 page.model skipped, no Otari key set)
 ```
 
+One command does the same, cloning the official checker on first use:
+
+```bash
+npm run check:public                                        # P2 skipped
+CONFORMANCE_OTARI_API_KEY=otk_… npm run check:public        # also runs P2 page.model on all three
+```
+
 Partner wiring can be checked too:
 
 ```bash
