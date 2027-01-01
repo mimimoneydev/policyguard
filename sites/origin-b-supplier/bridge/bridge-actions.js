@@ -7,7 +7,7 @@ import { withPolicyGuard } from '../js/policy-guard.js';
 import { getState, checkInventory, generateBindingQuote } from '../js/supplier-core.js';
 
 /** The buyer orchestrator origin allowed to call these reads. */
-const CALLERS = ["https://mimimoneydev.github.io"];
+const CALLERS = ["http://localhost:3001"];
 
 class BridgeActions {
   static registerActions(actions) {

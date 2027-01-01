@@ -39,8 +39,8 @@ const DEFAULT_POLICY = {
 
 /** The two partner networks this orchestrator calls, by their network URLs. */
 export const PEERS = [
-  { role: 'supplier', label: 'Meridian Supply', origin: 'https://rawcdn.githack.com', base: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier', network_url: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply' },
-  { role: 'freight', label: 'Riftline Freight', origin: 'https://raw.githack.com', base: 'https://raw.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight', network_url: 'https://raw.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight' },
+  { role: 'supplier', label: 'Meridian Supply', origin: 'http://localhost:3002', base: 'http://localhost:3002', network_url: 'http://localhost:3002/meridian_supply' },
+  { role: 'freight', label: 'Riftline Freight', origin: 'http://localhost:3003', base: 'http://localhost:3003', network_url: 'http://localhost:3003/riftline_freight' },
 ];
 
 /**
