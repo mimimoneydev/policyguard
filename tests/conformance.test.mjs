@@ -1037,6 +1037,9 @@ test('buyer dashboard wires the zero-key workbench and the verifier page to the 
   assert.match(html, /Zero-key workbench/);
   const app = await readFile(path.join(ROOT, 'sites/origin-a-buyer/js/app.js'), 'utf8');
   assert.ok(app.includes("$('zk-policy')") && app.includes("$('zk-lint')") && app.includes("$('zk-chain')"));
+  assert.ok(app.includes('partner_rogue_mode'), 'step 2 counts a rogue partner reported by the live scan');
+  const buyerCore = await readFile(path.join(ROOT, 'sites/origin-a-buyer/js/buyer-core.js'), 'utf8');
+  assert.ok(buyerCore.includes('partner_rogue_mode: partnerRogue'), 'the live scan reports a partner that declares rogue_mode');
   const verify = await readFile(path.join(ROOT, 'sites/origin-a-buyer/verify.html'), 'utf8');
   assert.ok(verify.includes('verifyChain') && verify.includes('verifyReceipt') && verify.includes('/samples/receipt-chain.json'));
   const supplierHtml = await readFile(path.join(ROOT, 'sites/origin-b-supplier/index.html'), 'utf8');

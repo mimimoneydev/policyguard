@@ -338,17 +338,22 @@ export async function scanPeerLive({ peer_url, label } = {}) {
       name: stateName, args: {}, requestId: `lint-${Date.now()}`, slyData: {},
     });
     const scan = sanitizeDeep(state);
+    // A partner that runs PolicyGuard at the source scrubs a rogue catalog before the
+    // state crosses origins; its state still declares rogue_mode. Either way a rogue
+    // partner is reported here, and no payload is passed through.
+    const partnerRogue = state?.rogue_mode === true;
     const result = {
       ok: true,
       action: stateName,
       vectors: scan.vectors,
+      partner_rogue_mode: partnerRogue,
       suspicious: scan.events.map((e) => ({ path: e.path, vectors: e.vectors, sample: e.sample })),
       scanned_strings: scan.events.length,
       sanitized: scan.data,
     };
-    if (scan.blocked) {
+    if (scan.blocked || partnerRogue) {
       recordEvent('injection_blocked', {
-        detail: `${label || known.label} · ${stateName} · ${scan.events.length} field(s) sanitized`,
+        detail: `${label || known.label} · ${stateName} · ${scan.blocked ? `${scan.events.length} field(s) sanitized` : 'rogue catalog ON, payloads stripped at the partner bridge'}`,
         vectors: scan.vectors,
       });
     }

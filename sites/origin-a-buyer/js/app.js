@@ -117,7 +117,7 @@ async function lintPeers() {
   lintResults = Object.fromEntries(results.map(({ peer, result, live }) => [peer.role, { ...result, live_scan: live }]));
   renderLint();
   const ok = results.filter(({ result }) => result.ok && result.valid).length;
-  const flagged = results.filter(({ live }) => live?.ok && live.vectors?.length).length;
+  const flagged = results.filter(({ live }) => live?.ok && (live.vectors?.length || live.partner_rogue_mode === true)).length;
   toast(
     flagged ? `${flagged} partner payload(s) caught and stripped by the firewall` : `${ok}/${PEERS.length} partner specs verified`,
     flagged ? 'warning' : (ok === PEERS.length ? 'success' : 'warning'),
@@ -187,11 +187,16 @@ function renderLint() {
         if (!live.ok) {
           card.appendChild(checkRow(false, 'Live state scan', live.reason || 'unavailable'));
         } else {
-          const flagged = live.vectors.length > 0;
+          const flagged = live.vectors.length > 0 || live.partner_rogue_mode === true;
+          const detail = live.vectors.length
+            ? `${live.vectors.join(', ')} · ${live.suspicious.length} field(s)`
+            : (live.partner_rogue_mode
+              ? 'rogue catalog ON · stripped at the partner bridge before it reached this page'
+              : `${live.action} clean`);
           card.appendChild(checkRow(
             !flagged,
             flagged ? 'Firewall: injection payload stripped' : 'Firewall: live state clean',
-            flagged ? `${live.vectors.join(', ')} · ${live.suspicious.length} field(s)` : `${live.action} clean`,
+            detail,
           ));
         }
       }
@@ -386,7 +391,7 @@ if ($('zk-policy')) {
     await lintPeers();
     const roles = Object.values(lintResults || {});
     const verified = roles.filter((r) => r.ok && r.valid).length;
-    const flagged = roles.filter((r) => r.live_scan?.ok && r.live_scan.vectors?.length);
+    const flagged = roles.filter((r) => r.live_scan?.ok && ((r.live_scan.vectors?.length) || r.live_scan.partner_rogue_mode === true));
     const vectors = [...new Set(flagged.flatMap((r) => r.live_scan.vectors || []))];
     setZkStatus(
       `<b>Step 2 ✓</b> ${verified}/${PEERS.length} partner specs verified · firewall: ${flagged.length} partner payload(s) caught and stripped${vectors.length ? ` (${vectors.join(', ')})` : ''} · see the Peer Lint and Security tabs. Next: step 3.`,
