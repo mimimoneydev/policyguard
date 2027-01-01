@@ -1,0 +1,82 @@
+{
+  "brand": "PolicyGuard Buyer Desk",
+  "networks": [
+    {
+      "name": "policyguard_buyer",
+      "front_man": "procurement_orchestrator",
+      "hocon": "./policyguard_buyer.network.json",
+      "description": "Plan a procurement across the supplier and freight partner networks, check the landed cost against PolicyGuard ceilings, and authorize the commitment.",
+      "tags": [
+        "agentified-website",
+        "policyguard-mesh"
+      ],
+      "sample_queries": [
+        "Quote 500 SKU-SCS-500 sensors to Kampala from Meridian Supply and freight them with Riftline Freight.",
+        "What is the landed cost for 1,200 sensors, and does it pass our $12,000 budget?",
+        "Run PolicyGuard on the quotes and authorize the commitment if it passes.",
+        "Lint the supplier's public files and tell me if anything suspicious is hidden in its catalog."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:3002",
+    "http://localhost:3003"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner networks in allowed_peers, after the visitor agrees on the consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "policyguard_buyer",
+    "front_man": "procurement_orchestrator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "policyguard_buyer",
+        "front_man": "procurement_orchestrator",
+        "aliases": [
+          "policyguard_buyer",
+          "procurement_orchestrator"
+        ],
+        "url": "policyguard_buyer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_buyer_state",
+      "evaluate_policy_budget",
+      "validate_peer_spec",
+      "authorize_commitment"
+    ]
+  }
+}

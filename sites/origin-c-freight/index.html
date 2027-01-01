@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riftline Freight &amp; Customs · PolicyGuard reference mesh</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assistant.css">
+  <script type="module" src="/js/storefront.js"></script>
+  <script type="module" src="/site.js"></script>
+</head>
+<body data-origin="freight">
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">R</div>
+      <div>
+        <h1>Riftline Freight &amp; Customs Broker</h1>
+        <div class="sub">Origin C · freight &amp; customs node · PolicyGuard reference mesh</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot"></span>riftline_freight · MVP 0.3</span>
+    <span class="pill good" id="chain-badge"><span class="dot"></span>chain: no receipts yet</span>
+    <a class="pill link" href="/verify.html" target="_blank" rel="noopener">Verify a receipt ↗</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Real data anchors · no AI key needed</div>
+      <h2>Landed cost with a live USD rate, World Bank LPI and WCO HS 2022 chapters</h2>
+      <p>Every quote converts to the destination currency with a live USD reference rate (dated snapshot fallback), carries the World Bank Logistics Performance Index score for the destination country, UN/LOCODE port and city codes, and the WCO HS 2022 chapter for the HS code. Waybills are booked only after the visitor confirms; each booking carries an ECDSA P-256 signed, hash-chained receipt bound to the booking policy digest.</p>
+    </div>
+    <div class="hero-actions">
+      <div class="scan-result" id="fx-note">Reference data loading…</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="k">Corridors</span><span class="v" id="stat-corridors">—</span></div>
+    <div class="stat"><span class="k">Waybills booked</span><span class="v" id="stat-waybills">—</span></div>
+    <div class="stat"><span class="k">USD reference rate</span><span class="v" id="stat-fx">—</span></div>
+    <div class="stat"><span class="k">Signing key (key_id)</span><span class="v mono" id="stat-key">—</span></div>
+  </section>
+
+  <div class="note">East Africa and global lanes are quoted from <b>/data/corridors.json</b>. Reference anchors live in <b>/data/reference.json</b> (WCO HS 2022 chapter titles, dated FX and LPI snapshots, source URLs). Corridor rates and duty percentages are demo data.</div>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <h2>Live corridors <span class="hint">/data/corridors.json · UN/LOCODE · duty · transit</span></h2>
+        <div class="card-body"><table>
+          <thead><tr><th>Route</th><th>Lane</th><th>LOCODE</th><th>Transit</th><th>Base</th><th>/kg</th><th>Duty</th></tr></thead>
+          <tbody id="corridor-body"></tbody>
+        </table></div>
+      </section>
+      <section class="card">
+        <h2>Booked waybills <span class="hint">localStorage · ECDSA P-256 signed, hash-chained</span></h2>
+        <div class="card-body"><div id="waybills"><div class="empty">No waybills booked yet. Ask the assistant for a quote and book a waybill slot.</div></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card">
+        <h2>Agent manifest <span class="hint">/agent-manifest.json</span></h2>
+        <div class="card-body"><pre id="manifest"></pre></div>
+      </section>
+      <section class="card">
+        <h2>Network definition <span class="hint">/riftline_freight.network.json</span></h2>
+        <div class="card-body"><pre id="network"></pre></div>
+      </section>
+      <section class="card">
+        <h2>Action bridge</h2>
+        <div class="card-body">
+          <div class="note">Other agent sites call this network through the shared action bridge at <a href="/bridge/action-bridge.html">/bridge/action-bridge.html</a>. Only the reads listed in <code>bridge/bridge-actions.js</code> are shared, and their results are scrubbed by the firewall; the booking stays on this site.</div>
+          <pre id="bridge-actions"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-head">
+      <h2 id="assistant-heading">Ask Riftline Freight</h2>
+      <span class="pill">chat needs your own model key · everything above needs none</span>
+    </div>
+    <p>Ask about corridors, freight and duty quotes and export compliance, and book a waybill slot.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>worldwide-agentic-web-mvp-0.3</span>
+    <span>Riftline Freight · PolicyGuard reference mesh</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "duration": 90.09,
+  "scenes": {
+    "zerokey": 0,
+    "verify": 16.001,
+    "redteam": 25.504,
+    "freight": 37.006,
+    "flow1": 44.007,
+    "flow2": 61.507,
+    "reserve": 78.009
+  },
+  "dialogs": {
+    "zoom1": 62.945,
+    "zoom2": 83.718
+  }
+}

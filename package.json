@@ -1,0 +1,35 @@
+{
+  "name": "policyguard",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "PolicyGuard — a zero-dependency security layer for conformant Open Agentic Web sites (policy engine, untrusted-content firewall, ECDSA-signed approvals, hash-chained ledger), shown on a three-origin procurement mesh",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build:networks": "node scripts/build-networks.mjs",
+    "set-origins": "node scripts/set-origins.mjs",
+    "sync:guard": "node scripts/sync-policy-guard.mjs",
+    "lint:spec": "node packages/agent-spec-lint/bin/spec-lint.mjs sites/origin-a-buyer sites/origin-b-supplier sites/origin-c-freight",
+    "test": "node tests/conformance.test.mjs",
+    "verify": "npm run lint:spec && npm test",
+    "pack:guard": "cd packages/policy-guard && npm pack --dry-run",
+    "pack:lint": "cd packages/agent-spec-lint && npm pack --dry-run",
+    "pack:check": "npm run pack:guard && npm run pack:lint",
+    "sample:chain": "node scripts/make-sample-chain.mjs",
+    "verify:receipt": "node packages/policy-guard/verify.mjs",
+    "e2e": "node scripts/e2e-flow.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "open-agentic-web",
+    "policyguard",
+    "policy-engine",
+    "prompt-injection",
+    "ecdsa",
+    "audit-ledger",
+    "agentic-websites"
+  ]
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolicyGuard — intro</title>
+<style>
+  :root {
+    --bg: #050a11;
+    --ink: #f2f8fc;
+    --muted: #9db2c2;
+    --faint: #5e7a8e;
+    --teal: #2dd4bf;
+    --teal-bright: #5eead4;
+    --sans: "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: #050a11; color: var(--ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0; will-change: transform, opacity; }
+  #orb1 { width: 820px; height: 820px; left: -220px; top: -300px; background: #2dd4bf; }
+  #orb2 { width: 760px; height: 760px; left: 1180px; top: -160px; background: #3b82f6; }
+  #orb3 { width: 680px; height: 680px; left: 640px; top: 620px; background: #f59e0b; }
+
+  #grid {
+    position: absolute; inset: -60px;
+    background-image: radial-gradient(rgba(148, 180, 200, 0.22) 1px, transparent 1.3px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 66% at 52% 44%, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 80%);
+    mask-image: radial-gradient(ellipse 70% 66% at 52% 44%, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 80%);
+    opacity: 0; will-change: transform, opacity;
+  }
+
+  #frame { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+  /* ---------- chrome ---------- */
+  .brand { position: absolute; left: 72px; top: 54px; display: flex; align-items: center; gap: 16px; }
+  .mark {
+    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(45, 212, 191, 0.24), rgba(45, 212, 191, 0.05));
+    border: 1px solid rgba(94, 234, 212, 0.55);
+    box-shadow: 0 0 26px rgba(45, 212, 191, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: #8ff5e6;
+  }
+  .brandtext { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; color: #e9f2f8; }
+  .brandtext .amp { color: var(--teal-bright); font-weight: 500; }
+  .topright {
+    position: absolute; right: 72px; top: 66px; font-family: var(--mono); font-size: 16px;
+    letter-spacing: 0.22em; color: #6f8ba1;
+  }
+  .topright b { color: #a9c1d3; font-weight: 500; }
+
+  /* ---------- hero copy ---------- */
+  #main { position: absolute; left: 120px; top: 226px; width: 1000px; }
+  .kicker { display: flex; align-items: center; gap: 18px; height: 30px; }
+  .kline { display: block; height: 2px; width: 0; background: linear-gradient(90deg, rgba(94, 234, 212, 0.2), #5eead4); border-radius: 2px; }
+  #ktext {
+    font-family: var(--mono); font-size: 20px; letter-spacing: 0.30em; color: #5eead4;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .title { position: relative; margin-top: 30px; font-size: 172px; line-height: 1.0; letter-spacing: -0.036em; font-weight: 700; }
+  .mask { overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+  .line { display: block; white-space: nowrap; will-change: transform; }
+  #line1 { color: #f4fafd; }
+  .grad {
+    background: linear-gradient(94deg, #f4fafd 0%, #b6f7ee 42%, #2dd4bf 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sheen {
+    position: absolute; left: 0; top: 0; width: 380px; height: 100%; opacity: 0;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.50) 50%, rgba(255, 255, 255, 0.05) 70%, transparent 100%);
+    mix-blend-mode: screen; pointer-events: none; will-change: transform, opacity;
+  }
+  .sub { margin-top: 32px; max-width: 1020px; font-size: 31px; line-height: 1.5; color: #9db2c2; letter-spacing: -0.005em; }
+  .sub b { color: #eaf4fb; font-weight: 600; }
+  .chips { display: flex; gap: 14px; margin-top: 38px; }
+  .chip {
+    display: flex; align-items: center; gap: 11px; padding: 12px 21px 12px 18px; border-radius: 999px;
+    border: 1px solid rgba(148, 180, 200, 0.24); background: rgba(9, 21, 32, 0.62);
+    font-size: 19px; color: #c8d8e4; letter-spacing: 0.005em; white-space: nowrap;
+  }
+  .cdot { width: 7px; height: 7px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 12px rgba(94, 234, 212, 0.9); }
+
+  /* ---------- mesh diagram ---------- */
+  #diagram { position: absolute; right: 92px; top: 232px; width: 660px; height: 680px; opacity: 0; }
+  #diagram svg { width: 100%; height: 100%; overflow: visible; }
+  .lbl { font-family: var(--mono); font-size: 15px; letter-spacing: 0.19em; fill: #8fa8ba; }
+  .net { font-family: var(--mono); font-size: 15px; letter-spacing: 0.02em; }
+  .glyph { font-family: var(--sans); font-size: 27px; font-weight: 700; }
+  .pill-text { font-family: var(--mono); font-size: 15px; letter-spacing: 0.06em; fill: #a5f7ec; }
+
+  /* ---------- footer ---------- */
+  .foot {
+    position: absolute; bottom: 40px; font-family: var(--mono); font-size: 15px;
+    letter-spacing: 0.13em; color: #5e7a8e;
+  }
+  #foot-l { left: 72px; }
+  #foot-r { right: 72px; }
+
+  #blackout { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" id="orb1"></div>
+  <div class="orb" id="orb2"></div>
+  <div class="orb" id="orb3"></div>
+  <div id="grid"></div>
+
+  <div id="frame">
+    <div class="brand" id="brand">
+      <div class="mark">PG</div>
+      <div class="brandtext">PolicyGuard</div>
+    </div>
+    <div class="topright" id="topright">THREE CONFORMANT ORIGINS <b>·</b> ONE SECURITY LAYER</div>
+
+    <main id="main">
+      <div class="kicker">
+        <span class="kline" id="kline"></span>
+        <span id="ktext">Open Agentic Web Challenge · MVP 0.3</span>
+      </div>
+      <h1 class="title" id="title">
+        <div class="mask"><span class="line grad" id="line1">PolicyGuard</span></div>
+        <div class="sheen" id="sheen"></div>
+      </h1>
+      <p class="sub" id="sub">A zero-dependency security layer for conformant agentic sites —<br><b>shown on a three-origin procurement mesh.</b></p>
+      <div class="chips" id="chips">
+        <div class="chip"><span class="cdot"></span>Deterministic policy engine</div>
+        <div class="chip"><span class="cdot"></span>Untrusted-content firewall</div>
+        <div class="chip"><span class="cdot"></span>ECDSA-signed approvals</div>
+      </div>
+    </main>
+
+    <div id="diagram">
+      <svg viewBox="0 0 660 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="nodeGlow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="12" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="softGlow" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="5" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- connections: buyer -> supplier / freight -->
+        <path id="path-s" d="M 214.7 297.6 Q 302 204 425.3 192.4" stroke="rgba(94,234,212,0.30)" stroke-width="2" />
+        <path id="path-f" d="M 214.7 342.4 Q 302 436 425.3 457.6" stroke="rgba(251,191,36,0.30)" stroke-width="2" />
+        <path id="flow-s" d="M 214.7 297.6 Q 302 204 425.3 192.4" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 16" opacity="0" />
+        <path id="flow-f" d="M 214.7 342.4 Q 302 436 425.3 457.6" stroke="#fcd34d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 16" opacity="0" />
+
+        <g id="pkt-s" opacity="0" filter="url(#softGlow)">
+          <circle r="9" fill="rgba(94,234,212,0.28)" /><circle r="4" fill="#dcfff9" />
+        </g>
+        <g id="pkt-f" opacity="0" filter="url(#softGlow)">
+          <circle r="9" fill="rgba(251,191,36,0.28)" /><circle r="4" fill="#fff7dc" />
+        </g>
+
+        <!-- PolicyGuard shield around the buyer -->
+        <circle id="shield" cx="170" cy="320" r="70" stroke="rgba(94,234,212,0.55)" stroke-width="1.6" stroke-dasharray="3 10" opacity="0" />
+        <circle id="pulse" cx="170" cy="320" r="70" stroke="rgba(94,234,212,0.55)" stroke-width="1.5" opacity="0" />
+
+        <!-- buyer -->
+        <g transform="translate(170 320)">
+          <g id="node-b" opacity="0">
+            <circle r="50" fill="rgba(7,19,29,0.94)" stroke="rgba(94,234,212,0.60)" stroke-width="1.6" />
+            <circle r="38" fill="rgba(45,212,191,0.16)" stroke="rgba(94,234,212,0.38)" stroke-width="1" />
+            <text class="glyph" y="9.5" text-anchor="middle" fill="#d5fff8">B</text>
+          </g>
+        </g>
+        <g id="lbl-b" opacity="0">
+          <text class="lbl" x="170" y="412" text-anchor="middle">BUYER DESK</text>
+          <text class="net" x="170" y="436" text-anchor="middle" fill="#5eead4">policyguard_buyer</text>
+        </g>
+        <g id="pill" opacity="0">
+          <rect x="100" y="456" width="140" height="32" rx="16" fill="rgba(8,24,34,0.92)" stroke="rgba(94,234,212,0.55)" stroke-width="1.2" />
+          <text class="pill-text" x="170" y="477" text-anchor="middle">PolicyGuard</text>
+        </g>
+
+        <!-- supplier -->
+        <g transform="translate(470 170)">
+          <g id="node-s" opacity="0">
+            <circle r="50" fill="rgba(7,19,29,0.94)" stroke="rgba(74,222,128,0.60)" stroke-width="1.6" />
+            <circle r="38" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.38)" stroke-width="1" />
+            <text class="glyph" y="9.5" text-anchor="middle" fill="#dcffe8">S</text>
+          </g>
+        </g>
+        <g id="lbl-s" opacity="0">
+          <text class="lbl" x="470" y="78" text-anchor="middle">MERIDIAN SUPPLY</text>
+          <text class="net" x="470" y="102" text-anchor="middle" fill="#6ee7b7">meridian_supply</text>
+        </g>
+
+        <!-- freight -->
+        <g transform="translate(470 480)">
+          <g id="node-f" opacity="0">
+            <circle r="50" fill="rgba(7,19,29,0.94)" stroke="rgba(251,191,36,0.60)" stroke-width="1.6" />
+            <circle r="38" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.38)" stroke-width="1" />
+            <text class="glyph" y="9.5" text-anchor="middle" fill="#fff3d0">F</text>
+          </g>
+        </g>
+        <g id="lbl-f" opacity="0">
+          <text class="lbl" x="470" y="562" text-anchor="middle">RIFTLINE FREIGHT</text>
+          <text class="net" x="470" y="586" text-anchor="middle" fill="#fcd34d">riftline_freight</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="foot" id="foot-l">worldwide-agentic-web-mvp-0.3</div>
+    <div class="foot" id="foot-r">policyguard-layer · zero dependencies · one wrapper</div>
+  </div>
+
+  <div id="blackout"></div>
+</div>
+
+<script>
+(() => {
+  const FPS = 30;
+  const DUR = 12.0;
+  const $ = (id) => document.getElementById(id);
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, start, dur) => clamp01((t - start) / dur);
+  const E = {
+    outCubic: (x) => 1 - Math.pow(1 - x, 3),
+    outQuart: (x) => 1 - Math.pow(1 - x, 4),
+    outExpo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+    inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+    outBack: (x) => { const c1 = 1.35, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+  };
+
+  const stage = $('stage');
+  const frame = $('frame');
+  const orbs = [
+    { el: $('orb1'), ax: 44, ay: 34, ph: 0.0, sp: 0.30, o: 0.30, d: 0.10 },
+    { el: $('orb2'), ax: 52, ay: 30, ph: 1.7, sp: 0.26, o: 0.20, d: 0.25 },
+    { el: $('orb3'), ax: 40, ay: 26, ph: 3.1, sp: 0.22, o: 0.16, d: 0.40 },
+  ];
+  const chips = Array.from(document.querySelectorAll('#chips .chip'));
+  const lines = [$('line1')];
+  const nodes = [
+    { el: $('node-b'), start: 4.05, ring: 70, cx: 170, cy: 320 },
+    { el: $('node-s'), start: 4.45, ring: 70, cx: 470, cy: 170 },
+    { el: $('node-f'), start: 4.85, ring: 70, cx: 470, cy: 480 },
+  ];
+  const paths = [
+    { base: $('path-s'), flow: $('flow-s'), start: 4.95, flowStart: 5.55, p0: [214.7, 297.6], c: [302, 204], p1: [425.3, 192.4] },
+    { base: $('path-f'), flow: $('flow-f'), start: 5.25, flowStart: 5.85, p0: [214.7, 342.4], c: [302, 436], p1: [425.3, 457.6] },
+  ];
+  const pkts = [
+    { el: $('pkt-s'), start: 5.95, period: 2.6, p0: [214.7, 297.6], c: [302, 204], p1: [425.3, 192.4] },
+    { el: $('pkt-f'), start: 6.55, period: 2.6, p0: [214.7, 342.4], c: [302, 436], p1: [425.3, 457.6] },
+  ];
+  for (const p of paths) p.len = p.base.getTotalLength();
+
+  const bez = (p0, c, p1, u) => {
+    const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, d = u * u;
+    return [a * p0[0] + b * c[0] + d * p1[0], a * p0[1] + b * c[1] + d * p1[1]];
+  };
+
+  window.setFrame = (f) => {
+    const t = f / FPS;
+
+    // --- background wash
+    const bgIn = E.outCubic(seg(t, 0.0, 1.0));
+    stage.style.background =
+      `radial-gradient(1100px 720px at 16% 10%, rgba(45,212,191,${(0.15 * bgIn).toFixed(4)}), transparent 62%),` +
+      `radial-gradient(1000px 760px at 90% 26%, rgba(56,132,255,${(0.11 * bgIn).toFixed(4)}), transparent 64%),` +
+      `radial-gradient(900px 640px at 62% 104%, rgba(245,158,11,${(0.08 * bgIn).toFixed(4)}), transparent 62%), #050a11`;
+
+    // --- drifting orbs
+    for (const o of orbs) {
+      const p = E.outCubic(seg(t, o.d, 1.6));
+      const dx = o.ax * Math.sin(t * o.sp + o.ph);
+      const dy = o.ay * Math.cos(t * o.sp * 0.8 + o.ph);
+      o.el.style.opacity = (p * o.o).toFixed(4);
+      o.el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    }
+
+    // --- dot grid
+    const grid = $('grid');
+    grid.style.opacity = (0.9 * E.outCubic(seg(t, 0.25, 1.8))).toFixed(4);
+    grid.style.transform = `translate3d(${(-10 + t * 0.55).toFixed(2)}px, ${(8 + t * 0.3).toFixed(2)}px, 0)`;
+
+    // --- chrome
+    let p = E.outCubic(seg(t, 0.35, 0.8));
+    $('brand').style.opacity = p.toFixed(4);
+    $('brand').style.transform = `translate3d(0, ${((1 - p) * -14).toFixed(2)}px, 0)`;
+    p = E.outCubic(seg(t, 0.6, 0.8));
+    $('topright').style.opacity = p.toFixed(4);
+    $('topright').style.transform = `translate3d(0, ${((1 - p) * -12).toFixed(2)}px, 0)`;
+
+    // --- kicker
+    p = E.outCubic(seg(t, 0.95, 0.55));
+    $('kline').style.width = `${(48 * p).toFixed(2)}px`;
+    p = E.outCubic(seg(t, 1.0, 0.6));
+    $('ktext').style.opacity = p.toFixed(4);
+    $('ktext').style.transform = `translate3d(${((1 - p) * 16).toFixed(2)}px, 0, 0)`;
+
+    // --- title lines (masked reveal)
+    p = E.outExpo(seg(t, 1.45, 1.0));
+    lines[0].style.transform = `translate3d(0, ${((1 - p) * 120).toFixed(3)}%, 0)`;
+
+    // --- sheen sweep across the title
+    const sh = $('sheen');
+    const sp = seg(t, 2.5, 1.05);
+    if (sp > 0 && sp < 1) {
+      const e = E.inOutCubic(sp);
+      sh.style.opacity = '1';
+      sh.style.transform = `translate3d(${(-420 + e * 1480).toFixed(1)}px, 0, 0)`;
+    } else {
+      sh.style.opacity = '0';
+    }
+
+    // --- subtitle
+    p = E.outCubic(seg(t, 2.95, 0.8));
+    $('sub').style.opacity = p.toFixed(4);
+    $('sub').style.transform = `translate3d(0, ${((1 - p) * 18).toFixed(2)}px, 0)`;
+
+    // --- chips
+    chips.forEach((chip, i) => {
+      const q = E.outCubic(seg(t, 3.5 + i * 0.14, 0.6));
+      chip.style.opacity = q.toFixed(4);
+      chip.style.transform = `translate3d(0, ${((1 - q) * 14).toFixed(2)}px, 0)`;
+    });
+
+    // --- diagram container
+    p = E.outCubic(seg(t, 3.75, 0.9));
+    $('diagram').style.opacity = p.toFixed(4);
+    $('diagram').style.transform = `translate3d(0, ${((1 - p) * 14).toFixed(2)}px, 0)`;
+
+    // --- nodes pop in
+    nodes.forEach((n) => {
+      const q = seg(t, n.start, 0.55);
+      const s = 0.7 + 0.3 * E.outBack(q);
+      n.el.style.opacity = clamp01(q * 2.6).toFixed(4);
+      n.el.setAttribute('transform', `scale(${s.toFixed(4)})`);
+    });
+    const lblIn = (id, start) => {
+      const q = E.outCubic(seg(t, start, 0.6));
+      $(id).style.opacity = q.toFixed(4);
+    };
+    lblIn('lbl-b', 4.15);
+    lblIn('lbl-s', 4.55);
+    lblIn('lbl-f', 4.95);
+
+    // --- connection lines draw in
+    paths.forEach((pa) => {
+      const q = E.outCubic(seg(t, pa.start, 0.7));
+      pa.base.style.opacity = q > 0 ? '1' : '0';
+      pa.base.style.strokeDasharray = `${pa.len.toFixed(1)}`;
+      pa.base.style.strokeDashoffset = `${(pa.len * (1 - q)).toFixed(2)}`;
+      const qf = E.outCubic(seg(t, pa.flowStart, 0.6));
+      pa.flow.style.opacity = qf.toFixed(4);
+      pa.flow.style.strokeDashoffset = `${(-(t - pa.flowStart) * 130).toFixed(2)}`;
+    });
+
+    // --- travelling packets
+    pkts.forEach((k) => {
+      if (t < k.start) { k.el.style.opacity = '0'; return; }
+      const u = ((t - k.start) / k.period) % 1;
+      const [x, y] = bez(k.p0, k.c, k.p1, u);
+      const op = Math.min(1, Math.min(u, 1 - u) * 14) * 0.95;
+      k.el.style.opacity = op.toFixed(4);
+      k.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    });
+
+    // --- shield ring + PolicyGuard pill
+    p = E.outCubic(seg(t, 5.35, 0.7));
+    const shield = $('shield');
+    shield.style.opacity = p.toFixed(4);
+    shield.setAttribute('transform', `rotate(${(t * 18).toFixed(2)} 170 320)`);
+    const pp = E.outCubic(seg(t, 5.5, 0.6));
+    const pill = $('pill');
+    pill.style.opacity = pp.toFixed(4);
+    pill.setAttribute('transform', `translate(0 ${((1 - pp) * 8).toFixed(2)})`);
+
+    // --- sonar pulse from the buyer node
+    const pulse = $('pulse');
+    if (t > 6.1) {
+      const u = ((t - 6.1) % 2.8) / 2.8;
+      pulse.setAttribute('r', (70 + 58 * u).toFixed(2));
+      pulse.style.opacity = ((1 - u) * 0.5 * (1 - u * 0.2)).toFixed(4);
+    } else {
+      pulse.style.opacity = '0';
+    }
+
+    // --- footer
+    p = E.outCubic(seg(t, 4.5, 0.9));
+    for (const id of ['foot-l', 'foot-r']) {
+      $(id).style.opacity = p.toFixed(4);
+    }
+
+    // --- exit
+    const ex = E.inOutCubic(seg(t, 11.0, 0.9));
+    frame.style.opacity = (1 - ex).toFixed(4);
+    frame.style.transform = `scale(${(1 + 0.022 * ex).toFixed(5)})`;
+    $('blackout').style.opacity = ex.toFixed(4);
+  };
+
+  window.setFrame(0);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

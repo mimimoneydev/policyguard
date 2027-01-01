@@ -1,0 +1,35 @@
+{
+  "name": "policyguard-layer",
+  "version": "2.1.0",
+  "description": "PolicyGuard: a zero-dependency security layer for conformant Open Agentic Web sites \u2014 policy engine, untrusted-content firewall, ECDSA P-256 signed approvals bound to policy + evidence digests, hash-chained ledger and an offline verifier",
+  "type": "module",
+  "main": "./policy-guard.js",
+  "exports": {
+    ".": "./policy-guard.js"
+  },
+  "files": [
+    "policy-guard.js",
+    "verify.mjs",
+    "README.md"
+  ],
+  "keywords": [
+    "audit-ledger",
+    "ecdsa",
+    "evidence",
+    "human-in-the-loop",
+    "open-agentic-web",
+    "policy-digest",
+    "policy-engine",
+    "policy-guard",
+    "prompt-injection",
+    "security",
+    "verifier"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "policyguard-verify": "./verify.mjs"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "riftline_freight",
+      "front_man": "freight_desk",
+      "aliases": [
+        "riftline_freight",
+        "freight_desk"
+      ],
+      "url": "riftline_freight"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

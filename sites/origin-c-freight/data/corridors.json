@@ -1,0 +1,92 @@
+{
+  "registry_version": "2026.12",
+  "currency": "USD",
+  "customs_union": "EAC / COMESA",
+  "corridors": [
+    {
+      "route_id": "CRT-MBA-KLA-01",
+      "origin_port": "Mombasa",
+      "destination_city": "Kampala",
+      "carrier_route": "Riftline Express · Mombasa → Malaba → Kampala",
+      "transit_days": 5,
+      "base_freight_usd": 480,
+      "per_kg_usd": 1.85,
+      "duty_rate": 0.12,
+      "origin_country": "KE",
+      "destination_country": "UG",
+      "required_certificates": [
+        "Commercial Invoice",
+        "EAC Certificate of Origin",
+        "PVoC Conformity Certificate"
+      ],
+      "origin_locode": "KE MBA",
+      "destination_locode": "UG KLA"
+    },
+    {
+      "route_id": "CRT-RTM-NBO-02",
+      "origin_port": "Rotterdam",
+      "destination_city": "Nairobi",
+      "carrier_route": "North Sea Line · Rotterdam → Suez → Mombasa → Nairobi",
+      "transit_days": 18,
+      "base_freight_usd": 1650,
+      "per_kg_usd": 2.4,
+      "duty_rate": 0.15,
+      "origin_country": "NL",
+      "destination_country": "KE",
+      "required_certificates": [
+        "Commercial Invoice",
+        "Bill of Lading",
+        "KEBS PVoC Certificate",
+        "Import Declaration Form"
+      ],
+      "origin_locode": "NL RTM",
+      "destination_locode": "KE NBO"
+    },
+    {
+      "route_id": "CRT-MBA-JBA-03",
+      "origin_port": "Mombasa",
+      "destination_city": "Juba",
+      "carrier_route": "Riftline Express · Mombasa → Malaba → Kampala → Juba",
+      "transit_days": 9,
+      "base_freight_usd": 920,
+      "per_kg_usd": 3.1,
+      "duty_rate": 0.18,
+      "origin_country": "KE",
+      "destination_country": "SS",
+      "required_certificates": [
+        "Commercial Invoice",
+        "EAC Certificate of Origin",
+        "UN Customs Declaration"
+      ],
+      "origin_locode": "KE MBA",
+      "destination_locode": "SS JUB"
+    },
+    {
+      "route_id": "CRT-DAR-DOD-04",
+      "origin_port": "Dar es Salaam",
+      "destination_city": "Dodoma",
+      "carrier_route": "Trans-Africa Freight · Dar es Salaam → Morogoro → Dodoma",
+      "transit_days": 3,
+      "base_freight_usd": 260,
+      "per_kg_usd": 1.2,
+      "duty_rate": 0.1,
+      "origin_country": "TZ",
+      "destination_country": "TZ",
+      "required_certificates": [
+        "Commercial Invoice",
+        "TANAPA Route Permit"
+      ],
+      "origin_locode": "TZ DAR",
+      "destination_locode": "TZ DOD"
+    }
+  ],
+  "restricted_hs_prefixes": [
+    "9301",
+    "9302",
+    "2711"
+  ],
+  "export_control_notes": {
+    "medical": "Cold-chain and diagnostic cargo requires PVoC clearance at origin.",
+    "dual_use": "HS prefix 8501 above 5kW triggers additional export licence review."
+  }
+}

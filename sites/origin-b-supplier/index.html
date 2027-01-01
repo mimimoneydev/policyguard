@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Supply · PolicyGuard reference mesh</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assistant.css">
+  <script type="module" src="/js/storefront.js"></script>
+  <script type="module" src="/site.js"></script>
+</head>
+<body data-origin="supplier">
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">M</div>
+      <div>
+        <h1>Meridian Industrial &amp; Medical Supply</h1>
+        <div class="sub">Origin B · supplier node · PolicyGuard reference mesh</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot"></span>meridian_supply · MVP 0.3</span>
+    <span class="pill good" id="chain-badge"><span class="dot"></span>chain: no receipts yet</span>
+    <a class="pill link" href="/verify.html" target="_blank" rel="noopener">Verify a receipt ↗</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Zero-key workbench · no AI key needed</div>
+      <h2>Red-team range: attack the catalog, watch the firewall strip it</h2>
+      <p>Toggle rogue mode to inject four attack families round-robin into the five catalog items — bidi override, zero-width obfuscation, Unicode tag characters, exfiltration phrase. <b>Scan catalog</b> runs the PolicyGuard firewall with no model and reports every vector. The buyer's peer lint and every shared read are scrubbed the same way before a model sees them.</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn rogue" id="rogue-toggle">Red-team range: rogue injection OFF</button>
+      <button class="btn primary" id="scan-catalog">Scan catalog with PolicyGuard</button>
+      <div class="scan-result" id="scan-result">Firewall idle — run a scan to see the vectors.</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="k">Catalog items</span><span class="v" id="stat-items">—</span></div>
+    <div class="stat"><span class="k">Attack families in the range</span><span class="v" id="stat-payloads">—</span></div>
+    <div class="stat"><span class="k">Allocations reserved</span><span class="v" id="stat-alloc">—</span></div>
+    <div class="stat"><span class="k">Signing key (key_id)</span><span class="v mono" id="stat-key">—</span></div>
+  </section>
+
+  <div class="note" id="rogue-note">Red-team range: toggle rogue mode to inject four attack families into the catalog text (bidi override, zero-width obfuscation, Unicode tag characters, exfiltration phrase). The buyer's PolicyGuard firewall strips them from peer reads and tool results. No AI key needed.</div>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <h2>Live inventory <span class="hint">/data/catalog.json</span></h2>
+        <div class="card-body"><table>
+          <thead><tr><th>SKU</th><th>Item</th><th>Unit</th><th>Stock</th><th>Warehouse</th><th>Lead</th></tr></thead>
+          <tbody id="catalog-body"></tbody>
+        </table></div>
+      </section>
+      <section class="card">
+        <h2>Stock allocations <span class="hint">localStorage · ECDSA P-256 signed, hash-chained</span></h2>
+        <div class="card-body"><div id="allocations"><div class="empty">No allocations reserved yet. Ask the assistant to quote and reserve stock, or approve a reservation in the chat.</div></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card">
+        <h2>Agent manifest <span class="hint">/agent-manifest.json</span></h2>
+        <div class="card-body"><pre id="manifest"></pre></div>
+      </section>
+      <section class="card">
+        <h2>Network definition <span class="hint">/meridian_supply.network.json</span></h2>
+        <div class="card-body"><pre id="network"></pre></div>
+      </section>
+      <section class="card">
+        <h2>Action bridge</h2>
+        <div class="card-body">
+          <div class="note">Other agent sites call this network through the shared action bridge at <a href="/bridge/action-bridge.html">/bridge/action-bridge.html</a>. Only the reads listed in <code>bridge/bridge-actions.js</code> are shared, and their results are scrubbed by the firewall; the reservation stays on this site.</div>
+          <pre id="bridge-actions"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-head">
+      <h2 id="assistant-heading">Ask Meridian Supply</h2>
+      <span class="pill">chat needs your own model key · everything above needs none</span>
+    </div>
+    <p>Ask about stock, prices, weights and lead times, get a binding quote, and reserve stock for a procurement order.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>worldwide-agentic-web-mvp-0.3</span>
+    <span>Meridian Supply · PolicyGuard reference mesh</span>
+  </footer>
+</div>
+</body>
+</html>

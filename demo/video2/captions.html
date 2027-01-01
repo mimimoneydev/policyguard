@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolicyGuard &amp; PolicyGuard — chapter pills</title>
+<style>
+  :root {
+    --sans: "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  #wrap { position: relative; width: 1920px; height: 1080px; background: transparent; }
+  .pill {
+    position: absolute; left: 50%; top: 20px; transform: translateX(-50%);
+    display: none; align-items: center; gap: 12px; padding: 9px 24px 9px 16px;
+    border-radius: 999px; background: rgba(7, 17, 26, 0.90);
+    border: 1px solid rgba(94, 234, 212, 0.32);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    white-space: nowrap; -webkit-font-smoothing: antialiased;
+  }
+  .pill.on { display: inline-flex; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 12px rgba(94, 234, 212, 0.95); }
+  .num { font-family: var(--mono); font-size: 16px; letter-spacing: 0.12em; color: #5eead4; }
+  .sep { width: 1px; height: 16px; background: rgba(148, 180, 200, 0.32); }
+  .ttl { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: 0.005em; color: #eef6fb; }
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<script>
+(() => {
+  const CHAPTERS = [
+    ['01', 'Zero-key workbench: block, lint, sign'],
+    ['02', 'Offline verifier: valid, then tampered'],
+    ['03', 'Red-team range: firewall on live catalog'],
+    ['04', 'Freight: live FX, World Bank LPI, HS codes'],
+    ['05', 'Partner networks, after consent'],
+    ['06', 'PolicyGuard gate & approval receipt'],
+    ['07', 'Human-approved reservation'],
+  ];
+  const wrap = document.getElementById('wrap');
+  for (const [num, title] of CHAPTERS) {
+    const el = document.createElement('div');
+    el.className = 'pill';
+    el.innerHTML = `<span class="dot"></span><span class="num">${num}</span><span class="sep"></span><span class="ttl">${title.replace(/&/g, '&amp;')}</span>`;
+    wrap.appendChild(el);
+  }
+  const pills = Array.from(wrap.children);
+  window.setCaption = (i) => {
+    pills.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  window.setCaption(0);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

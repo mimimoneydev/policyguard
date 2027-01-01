@@ -1,0 +1,60 @@
+[
+  {
+    "approval_id": "APR-867BDFB410D4",
+    "action": "authorize_commitment",
+    "args_digest": "9b9dbb8c8b16952abc41aa8b49705088769f97405cc6ac56534cd2e74db17417",
+    "signer_digest": "2a5644428a57b655ae998efa4c802f43",
+    "signer": "[REDACTED·SIGNER]",
+    "status": "approved",
+    "created_at": "2027-01-01T09:41:33.387Z",
+    "seq": 0,
+    "prev_hash": "GENESIS",
+    "policy_digest": "6f3e1d8f09ec42ed856d08ee7e51890881ee2e2e153a1f8dd100fc3f32de51ba",
+    "evidence": {
+      "supplier_quote_digest": "d85277d8e58a918065185181f752d7c278a36edc0c3f688dc093917bca772c81",
+      "freight_route_id": "CRT-MBA-KLA-01"
+    },
+    "key_id": "16dc87083a7e02eaa01730433887662e598a5c7aac563df193f3c5406bd8ee75",
+    "digest": "867bdfb410d405550db66beac87bef24f27ec5cf9727da0e1d76f32b3b1596a0",
+    "payload_hash": "867bdfb410d405550db66beac87bef24f27ec5cf9727da0e1d76f32b3b1596a0",
+    "signature": "058f766af1c98d4907e010325392d01b75eacdf38b139f2b80d3ef956b91b6f0a664d3329d27e48219af07924c350ff804f29320e960f97f0e1c845f2b892dcf",
+    "signature_alg": "ECDSA-P256-SHA256",
+    "public_key": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "NQFyZKctvoPp6PiJ_bXVPCsPkbsvSEh_AKBTAPAcp2Y",
+      "y": "_1k5gKtkiubO2vhhvaoNlXyuzSPC8s_Yo6TrXkxLdwo"
+    },
+    "chain_hash": "cfbc697e474e2782f48d700b19d7a960e8d67a0558324ec581fd9daa081299db",
+    "policyguard_version": "2.1"
+  },
+  {
+    "approval_id": "APR-0A9FD04B2691",
+    "action": "authorize_commitment",
+    "args_digest": "bb6749052ee70522a7d43f7463094e483b8a702dc4d7b140c13a6473e8964054",
+    "signer_digest": "2a5644428a57b655ae998efa4c802f43",
+    "signer": "[REDACTED·SIGNER]",
+    "status": "approved",
+    "created_at": "2027-01-01T09:41:33.389Z",
+    "seq": 1,
+    "prev_hash": "cfbc697e474e2782f48d700b19d7a960e8d67a0558324ec581fd9daa081299db",
+    "policy_digest": "6f3e1d8f09ec42ed856d08ee7e51890881ee2e2e153a1f8dd100fc3f32de51ba",
+    "evidence": {
+      "supplier_quote_digest": "5c43e29f73d3546da8dee5f766aa2d12d8055af37eb01a8b34eab8839b8c14a7",
+      "freight_route_id": "CRT-RTM-NBO-02"
+    },
+    "key_id": "16dc87083a7e02eaa01730433887662e598a5c7aac563df193f3c5406bd8ee75",
+    "digest": "0a9fd04b26915c46ef399f2219e648549dcf57fe388a410dbd16cfb1449f1ec5",
+    "payload_hash": "0a9fd04b26915c46ef399f2219e648549dcf57fe388a410dbd16cfb1449f1ec5",
+    "signature": "12fc645c977d15c3887b45add8e976c92a9bb6496df2c727584369c9a59b9a9b783ceff05a71100b210b4cdf61ec0abfb22aadb7e315790462aa17124d0c3ea7",
+    "signature_alg": "ECDSA-P256-SHA256",
+    "public_key": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "NQFyZKctvoPp6PiJ_bXVPCsPkbsvSEh_AKBTAPAcp2Y",
+      "y": "_1k5gKtkiubO2vhhvaoNlXyuzSPC8s_Yo6TrXkxLdwo"
+    },
+    "chain_hash": "f4460044d9e7b6d2f8d380b8d1ecfcadc149ae28dbde7b529b0b38bfb8c30568",
+    "policyguard_version": "2.1"
+  }
+]

@@ -1,0 +1,124 @@
+# Devpost submission — text, links and testing instructions
+
+Everything below is ready to paste into the Devpost form. Fill the three public
+origin URLs, the YouTube link, the Otari email and the Devpost handle after deployment
+(`docs/SHARING.md` has the deploy steps).
+
+## Title
+
+**PolicyGuard — a drop-in policy and approval layer for Open Agentic Web sites**
+
+## Tagline (one line)
+
+A zero-dependency security layer any MVP 0.3 site can wrap around its own actions:
+deterministic policy engine, untrusted-content firewall, ECDSA P-256 signed approvals
+bound to policy and partner digests, a hash-chained ledger and an offline verifier —
+shown on a three-origin procurement mesh.
+
+## Links
+
+- Live buyer desk (start here): `<buyer-url>`
+- Supplier + red-team range: `<supplier-url>`
+- Freight + customs: `<freight-url>`
+- Offline receipt verifier: `<buyer-url>/verify.html`
+- Video (YouTube, public, < 2 min): `<youtube-url>`
+- Repository: `<repo-url>` · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
+- Otari account email: `<your Otari email>`
+
+## Description
+
+**The problem.** Agentic websites let a model plan and execute real actions. The Open
+Agentic Web spec already gives every site the right user-facing controls — a consent
+card before contacting a partner, a confirmation dialog before an irreversible action,
+key isolation. What it does not ship is the layer around a site's *own* actions: a
+deterministic rule check that cannot be talked out of a refusal, a filter that strips
+hidden instructions out of partner text and tool results, and an approval record that
+someone else can verify.
+
+**What PolicyGuard is.** One zero-dependency ES module (`policyguard-layer`, ~30 kB, MIT)
+that sits on top of a conformant site without changing its conformance:
+
+1. **Deterministic policy engine** — versioned policy documents (`rules: [{ id, when,
+   message }]`, conditions on facts with `lte … matches` ops and `all`/`any` groups) are
+   evaluated with no model call. Findings carry rule ids, codes and observed/limit
+   values; `lintPolicy` checks a document; `policyDigest` gives its stable SHA-256.
+2. **Untrusted-content firewall** — strips bidi overrides, zero-width characters, Unicode
+   tag characters, variation selectors, invisible format characters, C0 controls, HTML
+   comments and instruction-override / exfiltration phrases from peer text **and from
+   every tool result** an action returns (on by default in `withPolicyGuard`). Phrases
+   are matched after NFKC + confusable folding, so fullwidth or Cyrillic/Greek homoglyph
+   obfuscation is caught too. An adversarial corpus (15 attacks / 8 benign texts) tests it.
+3. **ECDSA P-256 signed approvals** — Web Crypto signs the approval payload; the receipt
+   carries the signature, the public JWK and its `key_id` thumbprint. The signer's
+   identity is stored only as a salted digest.
+4. **Hash-chained ledger** — `chain_hash = SHA-256(prev_hash | digest | signature)`;
+   removing, reordering or editing a receipt breaks the chain at the first bad entry, and
+   a verifier can pin the origin's `key_id` so a self-signed forgery is rejected.
+5. **Policy- and evidence-bound receipts** — the signed digest commits to the policy
+   document digest and to evidence from other origins (the supplier's quote digest and
+   the freight route id), so a buyer's authorization provably belongs to a specific
+   quote, lane and policy version.
+
+**The reference mesh (three origins).** PolicyGuard is demonstrated on three independent
+MVP 0.3 sites: a buyer desk (`policyguard_buyer`), Meridian Supply (`meridian_supply`)
+and Riftline Freight & Customs (`riftline_freight`). The buyer's orchestrator asks the
+two partner networks (each after a runtime consent card), adds goods + freight + duty,
+runs the policy engine, and hands the authorization to the policy auditor, which records
+a signed, chained receipt after the visitor confirms. Partner reads are shared through
+each site's action bridge and scrubbed by the firewall; writes stay on the owning origin.
+
+**Zero-key workbench.** No AI key is needed to see everything work: the buyer desk opens
+with a three-step demo band (block the $26,232 order with the policy engine, lint both
+partners and scan their live state with the firewall, verify the signed chain), the
+supplier page hosts a **red-team range** that injects four attack families into the
+catalog and a one-click scan that reports the vectors, and `/verify.html` verifies any
+receipt or chain offline in the browser. The chat runs on the visitor's own key (Otari
+by default).
+
+**Real data anchors.** Freight quotes convert to the destination currency with a live USD
+rate (ExchangeRate-API open endpoint, 12 h cache, dated snapshot fallback), carry the
+World Bank Logistics Performance Index score for the destination country (live API,
+snapshot fallback), UN/LOCODE port and city codes and WCO HS 2022 chapter titles
+(`data/reference.json` cites every source). Catalog items, corridor rates and duty
+percentages are demo data.
+
+**How it uses the specification.** Each origin publishes `agent-manifest.json` with
+`networks[]`, a Neuro SAN network built from HOCON (`policyguard_buyer.network.json`,
+`meridian_supply.network.json`, `riftline_freight.network.json`), `links.json`, the
+reference browser runtime unchanged, site actions with `effect: "read" |
+"irreversible"`, a partner action bridge that shares only reads with the buyer origin,
+and the runtime's own consent card / confirmation dialog. All three origins pass the
+official Stage 1 conformance check.
+
+**Tools shared with the community.** `policyguard-layer` (npm, zero dependencies, with
+the `policyguard-verify` CLI), `open-agentic-web-spec-lint` (npm, zero-dependency
+manifest/links/network validator + CLI), the adversarial corpus, the sample receipt
+chain and this repository (MIT).
+
+## Testing instructions for judges
+
+1. Open `<buyer-url>` and click the three buttons in the **Zero-key workbench** band at
+   the top — no key needed:
+   - **Budget check** → `BLOCK — Budget breach: landed cost $26232.00 exceeds $12000.00 ceiling` (`BUDGET_CEILING`).
+   - **Lint partners** → both manifests and networks verified, live state scanned by the firewall.
+   - **Verify the signed chain** → after an authorization exists, the Approvals tab shows
+     `Signature chain: n receipts · ECDSA P-256 · verified ✓`.
+2. Open `<supplier-url>`, toggle **Red-team range** on and click **Scan catalog** → five
+   items flagged, vectors listed (bidi override, zero-width, Unicode tag characters,
+   instruction/exfiltration phrases). Toggle it off to see the same scan come back clean.
+3. Open `<buyer-url>/verify.html` → **Load sample chain** → `VALID`, with the signature,
+   key_id, policy digest and evidence checks listed; press **Tamper & verify** → `INVALID`.
+4. Optional, with your own Otari key: open **⚙ AI model settings** on the buyer desk,
+   paste the key, save, and ask *"Quote 500 SKU-SCS-500 sensors to Kampala from Meridian
+   Supply and freight them with Riftline Freight, run PolicyGuard and authorize the
+   commitment if it passes."* Approve the two consent cards and the confirmation dialog.
+
+## Mozilla Otari feedback
+
+- Otari account email: `<your Otari email>`
+- One problem and one improvement: `<one or two sentences — e.g. what happened when you ran the multi-agent flow on the default router and what would make it easier>`
+
+## Screenshots
+
+`docs/screenshots/` — buyer desk zero-key workbench, peer lint / security, approvals with
+verified chain, supplier red-team range, freight reference anchors, verifier page.

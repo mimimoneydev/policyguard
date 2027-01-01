@@ -1,0 +1,59 @@
+{
+  "intro_duration": 9.59,
+  "outro_duration": 12.82,
+  "demo_duration": 142.14,
+  "segments": {
+    "intro": {
+      "start": 0.0,
+      "duration": 9.59
+    },
+    "discovery": {
+      "start": 9.59,
+      "duration": 11.424
+    },
+    "lint": {
+      "start": 22.12,
+      "duration": 10.016
+    },
+    "scenario1": {
+      "start": 33.28,
+      "duration": 15.2
+    },
+    "consent": {
+      "start": 48.99,
+      "duration": 14.464
+    },
+    "commit": {
+      "start": 64.03,
+      "duration": 9.312
+    },
+    "receipt": {
+      "start": 74.43,
+      "duration": 9.92
+    },
+    "supplier": {
+      "start": 86.91,
+      "duration": 8.0
+    },
+    "freight": {
+      "start": 97.27,
+      "duration": 7.104
+    },
+    "breach": {
+      "start": 107.46,
+      "duration": 15.136
+    },
+    "injection": {
+      "start": 123.83,
+      "duration": 15.04
+    },
+    "wire": {
+      "start": 140.33,
+      "duration": 8.256
+    },
+    "outro": {
+      "start": 151.73,
+      "duration": 12.82
+    }
+  }
+}

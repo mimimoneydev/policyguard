@@ -1,0 +1,34 @@
+{
+  "name": "open-agentic-web-spec-lint",
+  "version": "0.3.2",
+  "description": "Zero-dependency manifest, links and network validator for the Open Agentic Web MVP 0.3 specification (CLI + module). Formerly agent-spec-lint; renamed because that npm name was taken by an unrelated package.",
+  "type": "module",
+  "bin": {
+    "open-agentic-web-spec-lint": "./bin/spec-lint.mjs",
+    "agent-spec-lint": "./bin/spec-lint.mjs"
+  },
+  "main": "./src/validator.js",
+  "exports": {
+    ".": "./src/validator.js",
+    "./validator": "./src/validator.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "keywords": [
+    "open-agentic-web",
+    "agentic-web",
+    "manifest",
+    "validator",
+    "sha256",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "lint:spec": "node bin/spec-lint.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

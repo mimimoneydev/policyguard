@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolicyGuard · Verify a receipt</title>
+  <style>
+    :root { color-scheme: dark; --bg:#070d12; --panel:#0d161d; --panel-2:#111c25; --line:#1c2c36; --text:#dbe9f1; --muted:#8398a8; --dim:#5c7182; --teal:#3ddc97; --cyan:#7fd7ff; --amber:#ffb454; --red:#ff6b6b; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; color:var(--text); font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+      background: radial-gradient(1100px 600px at 85% -10%, #3ddc9722, transparent 60%), radial-gradient(900px 520px at 5% 0%, #1b234455, transparent 55%), var(--bg); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 22px; }
+    .top { display:flex; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:16px; flex-wrap:wrap; }
+    .mark { width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid #2b5a52;background:linear-gradient(150deg,#143a34,#0b141a);color:var(--teal);font:700 15px var(--mono);box-shadow:0 0 22px #3ddc9722; }
+    h1 { font-size:16px; margin:0; } .sub { font:10px var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.08em; }
+    .spacer { flex:1; }
+    .pill { display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font:10.5px var(--mono);color:var(--muted);background:#0b141a; }
+    .pill a { color: var(--cyan); text-decoration:none; }
+    .hero { border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:linear-gradient(180deg,var(--panel-2),var(--panel)); margin-bottom:14px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,var(--teal),transparent 70%); }
+    .eyebrow { font:10px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal); }
+    .hero h2 { margin:6px 0 4px; font-size:19px; letter-spacing:-0.015em; }
+    .hero p { margin:0; color:var(--muted); font-size:12.5px; max-width:80ch; }
+    .hero p b { color: var(--text); }
+    .cols { display:grid; grid-template-columns: 1.05fr .95fr; gap:14px; align-items:start; }
+    .card { border:1px solid var(--line); border-radius:13px; background:var(--panel); overflow:hidden; box-shadow:0 18px 44px #0005; }
+    .card h2 { margin:0; padding:11px 14px; font:600 10px var(--mono); letter-spacing:.11em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid #16232c; }
+    .card-body { padding:12px 14px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    button { font:inherit; font-size:12px; cursor:pointer; padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); }
+    button:hover { border-color:#35506a; background:#172534; }
+    button.primary { background:linear-gradient(135deg,#1c8f68,#14664d); border-color:#2bb98a; color:#eafff7; font-weight:600; }
+    button.warn { border-color:#6d4c1c; background:#2a2010; color:var(--amber); font-weight:600; }
+    textarea { width:100%; min-height:260px; resize:vertical; background:#0a1319; color:#cfe3ee; border:1px solid var(--line); border-radius:9px; padding:10px; font:10.5px/1.55 var(--mono); }
+    .verdict { font:700 18px var(--mono); letter-spacing:.04em; margin-bottom:6px; }
+    .verdict.ok { color: var(--teal); } .verdict.bad { color: var(--red); } .verdict.idle { color: var(--dim); }
+    .reason { font:11px var(--mono); color:var(--muted); margin-bottom:10px; word-break:break-word; }
+    table { width:100%; border-collapse:collapse; font-size:11px; }
+    th { text-align:left; font:9px var(--mono); text-transform:uppercase; letter-spacing:.07em; color:var(--dim); padding:6px 7px; border-bottom:1px solid var(--line); }
+    td { padding:7px; border-bottom:1px solid #13202a; vertical-align:top; font:10px var(--mono); color:var(--muted); word-break:break-all; }
+    tr:last-child td { border-bottom:none; }
+    td.ok { color: var(--teal); } td.bad { color: var(--red); }
+    .checks { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:5px; font:10.5px var(--mono); color:var(--muted); }
+    .checks li b { color: var(--teal); margin-right:6px; } .checks li.bad b { color: var(--red); }
+    .note { font-size:11px; color:var(--muted); background:#0a1218; border:1px dashed var(--line); border-radius:9px; padding:9px 11px; margin-top:12px; }
+    a { color: var(--cyan); }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">PG</div>
+    <div><h1>PolicyGuard · Verify a receipt</h1><div class="sub">offline verifier · Web Crypto in your browser · no key, no server, no model</div></div>
+    <div class="spacer"></div>
+    <span class="pill"><a href="/">← Buyer desk</a></span>
+    <span class="pill" id="lib-version">policy-guard</span>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Zero-key workbench · step 3, standalone</div>
+    <h2>Verify a signed approval receipt or a whole receipt chain</h2>
+    <p>Every PolicyGuard receipt is signed with <b>ECDSA P-256</b> and linked to the previous one by <b>chain_hash = SHA-256(prev_hash | digest | signature)</b>. The signed digest also commits to the <b>policy document digest</b> and to <b>evidence</b> from other origins (supplier quote digest, freight route id). Paste a receipt or a chain, or load the sample, then press <b>Verify</b>. Try <b>Tamper &amp; verify</b> to watch the signature check fail.</p>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>Receipt or chain JSON</h2>
+      <div class="card-body">
+        <div class="row">
+          <button class="primary" id="btn-verify">Verify</button>
+          <button id="btn-sample">Load sample chain</button>
+          <button class="warn" id="btn-tamper">Tamper &amp; verify</button>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder='[ { "approval_id": "APR-…", "seq": 0, … } ]'></textarea>
+        <div class="note">The sample chain is signed by a throwaway demo key. The same check runs from a terminal: <code>npx policyguard-layer verify samples/receipt-chain.json --policy samples/policy-procurement.json</code> (or <code>node packages/policy-guard/verify.mjs …</code> in the repo).</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Result</h2>
+      <div class="card-body">
+        <div class="verdict idle" id="verdict">Waiting for input</div>
+        <div class="reason" id="reason">Load the sample chain or paste a receipt, then press Verify.</div>
+        <table>
+          <thead><tr><th>#</th><th>Action</th><th>Approval</th><th>Key id</th><th>Policy</th><th>Evidence</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import {
+  verifyChain, verifyReceipt, policyDigest, POLICY_GUARD_VERSION, RECEIPT_VERSION, SIGNATURE_ALG,
+} from './js/policy-guard.js';
+
+const $ = (id) => document.getElementById(id);
+const short = (s, n = 16) => (s ? `${String(s).slice(0, n)}…` : '—');
+$('lib-version').textContent = `policy-guard v${POLICY_GUARD_VERSION}`;
+
+let policyDoc = null;
+let policyHash = null;
+
+async function loadPolicy() {
+  if (policyDoc) return;
+  try {
+    const res = await fetch('/samples/policy-procurement.json', { cache: 'no-store' });
+    if (res.ok) { policyDoc = await res.json(); policyHash = await policyDigest(policyDoc); }
+  } catch { /* policy check optional */ }
+}
+
+function renderRows(receipts) {
+  const body = $('rows');
+  body.innerHTML = '';
+  receipts.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      r?.seq ?? i,
+      r?.action || '—',
+      r?.approval_id || '—',
+      short(r?.key_id, 14),
+      r?.policy_digest ? short(r.policy_digest, 14) : '—',
+      r?.evidence ? Object.keys(r.evidence).join(', ') : '—',
+    ];
+    cells.forEach((v) => { const td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+}
+
+function setChecks(items) {
+  const ul = $('checks');
+  ul.innerHTML = '';
+  for (const [ok, text] of items) {
+    const li = document.createElement('li');
+    if (!ok) li.className = 'bad';
+    li.innerHTML = `<b>${ok ? '✓' : '✗'}</b>${text}`;
+    ul.appendChild(li);
+  }
+}
+
+async function verify() {
+  const verdictEl = $('verdict');
+  const reasonEl = $('reason');
+  let data;
+  try {
+    data = JSON.parse($('input').value);
+  } catch (err) {
+    verdictEl.className = 'verdict bad';
+    verdictEl.textContent = 'INVALID JSON';
+    reasonEl.textContent = `Could not parse the input: ${err.message}`;
+    $('rows').innerHTML = '';
+    setChecks([]);
+    return;
+  }
+  await loadPolicy();
+  const receipts = Array.isArray(data) ? data : (Array.isArray(data?.receipts) ? data.receipts : [data]);
+  renderRows(receipts);
+
+  let result;
+  if (receipts.length > 1 || Array.isArray(data)) {
+    result = await verifyChain(receipts);
+  } else {
+    result = await verifyReceipt(receipts[0]);
+    if (result.valid) result = { ...result, length: 1, head: receipts[0].chain_hash };
+  }
+
+  const checks = [];
+  checks.push([!!result.valid, result.valid ? 'ECDSA P-256 signatures verified (Web Crypto, in this tab)' : `verification failed: ${result.reason}`]);
+  if (result.valid) {
+    checks.push([true, `chain of ${result.length} receipt${result.length === 1 ? '' : 's'} intact — head ${short(result.head, 24)}`]);
+    const keys = [...new Set(receipts.map((r) => r.key_id))];
+    checks.push([true, `key_id thumbprint matches the public key (${keys.map((k) => short(k, 12)).join(', ')})`]);
+    checks.push([true, `receipt format v${RECEIPT_VERSION} · ${SIGNATURE_ALG}`]);
+    if (policyHash) {
+      const mismatched = receipts.findIndex((r) => r.policy_digest !== policyHash);
+      if (mismatched === -1) checks.push([true, `policy_digest matches the procurement policy document (${short(policyHash, 16)})`]);
+      else if (receipts.every((r) => !r.policy_digest)) checks.push([false, 'receipts carry no policy_digest']);
+      else checks.push([false, `receipt #${mismatched} was approved under a different policy document`]);
+    }
+    const evidence = receipts.flatMap((r) => Object.entries(r.evidence || {}));
+    if (evidence.length) checks.push([true, `evidence bound into the signed digest: ${[...new Set(evidence.map(([k]) => k))].join(', ')}`]);
+  } else {
+    checks.push([false, `broken at receipt #${result.broken_at ?? 0} (${result.reason})`]);
+  }
+  setChecks(checks);
+
+  verdictEl.className = `verdict ${result.valid ? 'ok' : 'bad'}`;
+  verdictEl.textContent = result.valid ? 'VALID' : 'INVALID';
+  reasonEl.textContent = result.valid
+    ? (receipts.length > 1 ? `Receipt chain verified: ${result.length} receipts, each signature checked against its public key, each link checked against prev_hash and chain_hash.` : `Receipt ${receipts[0].approval_id} verified: signature, key_id, chain link${policyHash && receipts[0].policy_digest === policyHash ? ', policy digest' : ''}.`)
+    : `Verification failed: ${result.reason}${result.broken_at !== undefined ? ` at receipt #${result.broken_at}` : ''}.`;
+}
+
+$('btn-verify').addEventListener('click', verify);
+
+$('btn-sample').addEventListener('click', async () => {
+  const res = await fetch('/samples/receipt-chain.json', { cache: 'no-store' });
+  $('input').value = JSON.stringify(await res.json(), null, 2);
+  await verify();
+});
+
+$('btn-tamper').addEventListener('click', async () => {
+  let data;
+  try { data = JSON.parse($('input').value); } catch { return; }
+  const receipts = Array.isArray(data) ? data : [data];
+  const r = receipts[0];
+  if (!r) return;
+  // Flip one hex character of the signed argument digest: the signature no longer matches.
+  const d = String(r.args_digest || '0');
+  r.args_digest = (d[0] === '0' ? '1' : '0') + d.slice(1);
+  $('input').value = JSON.stringify(Array.isArray(data) ? receipts : receipts[0], null, 2);
+  await verify();
+});
+</script>
+</body>
+</html>

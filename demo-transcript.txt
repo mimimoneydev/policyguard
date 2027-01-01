@@ -1,0 +1,46 @@
+AgentTrust & PolicyGuard — Demo Video Transcript
+Open Agentic Web Challenge · MVP 0.3 (worldwide-agentic-web-mvp-0.3)
+Video: AgentTrust-PolicyGuard-Demo-1080p.mp4 (1920x1080, 30 fps)
+Narrator: male voice (clear English narration)
+========================================================================
+
+[00:00] AgentTrust and PolicyGuard. A zero backend, multi origin procurement mesh built for the Open Agentic Web Challenge.
+
+[00:09] Three independent static origins. Each publishes a well known discovery file, an agent manifest, and a network definition. No server, no proxy.
+
+[00:22] The buyer orchestrator validates every manifest, checks the schemas, and pins SHA two hundred fifty six fingerprints before it will trust a peer.
+
+[00:33] Scenario one. Five hundred solar cold chain sensors to Kampala. PolicyGuard verifies both peers, then reads inventory, a binding quote, freight, duty, and export compliance across origins.
+
+[00:48] Before anything mutates state, execution halts. The consent card shows the verified hashes, the exact JSON payloads, and the full commitment: eleven thousand two hundred ten dollars.
+
+[01:04] The buyer approves and signs. Only then are consent tokens minted, and the supplier and freight bridges commit the allocation and the waybill.
+
+[01:14] A signed audit receipt captures every hash, payload, policy verdict and security event. Downloadable, reproducible, auditable.
+
+[01:26] On origin B, the reservation appears in the supplier's own persistent state, on a genuinely independent node.
+
+[01:37] On origin C, the waybill is booked against an East Africa corridor, with duty and transit already quoted.
+
+[01:47] Scenario two. Twelve hundred units. Landed cost jumps to twenty six thousand two hundred thirty two dollars, above the twelve thousand ceiling. PolicyGuard blocks before any consent card or write action.
+
+[02:03] Scenario three. The supplier injects a hidden bidi override instruction. PolicyGuard strips the Unicode controls and instruction phrases, logs a blocked injection event, and the planner sees only clean data.
+
+[02:20] The wire trace proves raw credentials never leave the browser. slydata stays in memory, and leak detection reads none.
+
+[02:31] Three origins. Verified manifests. Deterministic guardrails. Human consent. AgentTrust and PolicyGuard, built for the Open Agentic Web Challenge.
+
+========================================================================
+Scene guide:
+  00:00 Intro title card
+  00:09 Origin A dashboard — peer discovery and spec lint
+  00:33 Scenario 1: read discovery across origins
+  00:48 HITL consent card
+  01:04 Consent-approved cross-origin commit
+  01:14 Signed audit receipt
+  01:26 Origin B supplier storefront
+  01:37 Origin C freight storefront
+  01:47 Scenario 2: budget guardrail block
+  02:03 Scenario 3: prompt injection defense
+  02:20 Wire trace and slydata isolation
+  02:31 Outro title card

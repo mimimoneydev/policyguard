@@ -1,0 +1,64 @@
+{
+  "reference_version": "2026.12",
+  "nomenclature": "WCO HS 2022",
+  "note": "Real reference anchors for Riftline Freight: HS chapter titles are the WCO Harmonized System 2022 chapter headings; the USD reference rate is fetched live from the ExchangeRate-API open endpoint (cached 12 h) with this dated snapshot as the offline fallback; the Logistics Performance Index overall score is fetched live from the World Bank API (cached 24 h) with this snapshot as the offline fallback; port and city codes are UN/LOCODE. Corridor rates, transit days and duty percentages in corridors.json are synthetic demo data.",
+  "hs_chapters": {
+    "30": "Pharmaceutical products",
+    "38": "Miscellaneous chemical products",
+    "40": "Rubber and articles thereof",
+    "85": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles",
+    "90": "Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus"
+  },
+  "fx_snapshot": {
+    "base": "USD",
+    "date": "2026-12-25",
+    "provider": "open.er-api.com (ExchangeRate-API open endpoint)",
+    "rates": {
+      "UGX": 4277.002676,
+      "KES": 129.956444
+    }
+  },
+  "sources": [
+    {
+      "id": "hs",
+      "name": "World Customs Organization — Harmonized System 2022 (chapter titles)",
+      "url": "https://www.wcotradetools.org/en/harmonized-system",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "id": "fx",
+      "name": "ExchangeRate-API open endpoint — USD latest rates",
+      "url": "https://open.er-api.com/v6/latest/USD",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "id": "lpi",
+      "name": "World Bank API — Logistics Performance Index overall score (LP.LPI.OVRL.XQ)",
+      "url": "https://api.worldbank.org/v2/country/KEN/indicator/LP.LPI.OVRL.XQ?format=json",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "lpi_snapshot": {
+    "indicator": "LP.LPI.OVRL.XQ",
+    "provider": "World Bank — Logistics Performance Index overall score (1–5)",
+    "url": "https://api.worldbank.org/v2/country/{ISO3}/indicator/LP.LPI.OVRL.XQ?format=json",
+    "scores": {
+      "KEN": {
+        "score": 2.81,
+        "year": 2018
+      },
+      "UGA": {
+        "score": 2.58,
+        "year": 2018
+      },
+      "TZA": {
+        "score": 2.99,
+        "year": 2016
+      },
+      "NLD": {
+        "score": 4.1,
+        "year": 2022
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "policyguard_buyer"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

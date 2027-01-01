@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "policyguard_buyer",
+      "front_man": "procurement_orchestrator",
+      "aliases": [
+        "policyguard_buyer",
+        "procurement_orchestrator"
+      ],
+      "url": "policyguard_buyer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

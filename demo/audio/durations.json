@@ -1,0 +1,80 @@
+[
+  {
+    "name": "intro",
+    "text": "AgentTrust and PolicyGuard. A zero backend, multi origin procurement mesh built for the Open Agentic Web Challenge.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/01-intro.wav",
+    "duration": 8.992
+  },
+  {
+    "name": "discovery",
+    "text": "Three independent static origins. Each publishes a well known discovery file, an agent manifest, and a network definition. No server, no proxy.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/02-discovery.wav",
+    "duration": 11.424
+  },
+  {
+    "name": "lint",
+    "text": "The buyer orchestrator validates every manifest, checks the schemas, and pins SHA two hundred fifty six fingerprints before it will trust a peer.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/03-lint.wav",
+    "duration": 10.016
+  },
+  {
+    "name": "scenario1",
+    "text": "Scenario one. Five hundred solar cold chain sensors to Kampala. PolicyGuard verifies both peers, then reads inventory, a binding quote, freight, duty, and export compliance across origins.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/04-scenario1.wav",
+    "duration": 15.2
+  },
+  {
+    "name": "consent",
+    "text": "Before anything mutates state, execution halts. The consent card shows the verified hashes, the exact JSON payloads, and the full commitment: eleven thousand two hundred ten dollars.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/05-consent.wav",
+    "duration": 14.464
+  },
+  {
+    "name": "commit",
+    "text": "The buyer approves and signs. Only then are consent tokens minted, and the supplier and freight bridges commit the allocation and the waybill.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/06-commit.wav",
+    "duration": 9.312
+  },
+  {
+    "name": "receipt",
+    "text": "A signed audit receipt captures every hash, payload, policy verdict and security event. Downloadable, reproducible, auditable.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/07-receipt.wav",
+    "duration": 9.92
+  },
+  {
+    "name": "supplier",
+    "text": "On origin B, the reservation appears in the supplier's own persistent state, on a genuinely independent node.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/08-supplier.wav",
+    "duration": 8.0
+  },
+  {
+    "name": "freight",
+    "text": "On origin C, the waybill is booked against an East Africa corridor, with duty and transit already quoted.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/09-freight.wav",
+    "duration": 7.104
+  },
+  {
+    "name": "breach",
+    "text": "Scenario two. Twelve hundred units. Landed cost jumps to twenty six thousand two hundred thirty two dollars, above the twelve thousand ceiling. PolicyGuard blocks before any consent card or write action.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/10-breach.wav",
+    "duration": 15.136
+  },
+  {
+    "name": "injection",
+    "text": "Scenario three. The supplier injects a hidden bidi override instruction. PolicyGuard strips the Unicode controls and instruction phrases, logs a blocked injection event, and the planner sees only clean data.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/11-injection.wav",
+    "duration": 15.04
+  },
+  {
+    "name": "wire",
+    "text": "The wire trace proves raw credentials never leave the browser. slydata stays in memory, and leak detection reads none.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/12-wire.wav",
+    "duration": 8.256
+  },
+  {
+    "name": "outro",
+    "text": "Three origins. Verified manifests. Deterministic guardrails. Human consent. AgentTrust and PolicyGuard, built for the Open Agentic Web Challenge.",
+    "file": "/Users/mike/Desktop/Hackathons/Open Agentic Web/code/agenttrust-policyguard/demo/audio/13-outro.wav",
+    "duration": 12.224
+  }
+]

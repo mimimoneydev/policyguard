@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolicyGuard · Buyer Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assistant.css">
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/site.js"></script>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">P<span style="color:#55c8ff">G</span></div>
+      <div>
+        <h1>PolicyGuard</h1>
+        <div class="sub">Open Agentic Web MVP 0.3 · Buyer Desk · reference mesh</div>
+      </div>
+    </div>
+
+    <span class="pill" id="pill-mesh"><span class="dot"></span><span id="pill-mesh-text">Mesh: 2 partner networks</span></span>
+    <span class="pill good" id="pill-policy"><span class="dot"></span><span id="pill-policy-text">PolicyGuard: active</span></span>
+
+    <div class="topbar-spacer"></div>
+
+    <span class="pill" title="Supplier network URL">B · meridian_supply</span>
+    <span class="pill" title="Freight network URL">C · riftline_freight</span>
+  </header>
+
+  <!-- ================= ZERO-KEY WORKBENCH (primary path, no AI key) ================= -->
+  <section class="zk-band" id="zk-band" aria-label="Zero-key workbench">
+    <div class="zk-copy">
+      <div class="zk-eyebrow">Zero-key workbench · no AI key needed</div>
+      <div class="zk-title">Run the 60-second demo: attack, block, sign, verify</div>
+      <div class="zk-sub">Three deterministic one-click steps that need no model. The chat below runs on your own model key.</div>
+    </div>
+    <div class="zk-steps">
+      <button class="zk-step" id="zk-policy"><span class="n">1</span>Budget check · block $26,232</button>
+      <button class="zk-step" id="zk-lint"><span class="n">2</span>Lint partners · firewall scan</button>
+      <button class="zk-step" id="zk-chain"><span class="n">3</span>Verify the signed chain</button>
+    </div>
+    <div class="zk-status" id="zk-status">Ready — pick a step. <a href="/verify.html">Verify a receipt ↗</a> · <a id="zk-supplier-link" href="http://localhost:3002/" target="_blank" rel="noopener">Supplier red-team range ↗</a></div>
+  </section>
+
+  <!-- ================= 3-PANEL GRID ================= -->
+  <div class="grid">
+
+    <!-- ---------- LEFT: RFQ & POLICY ---------- -->
+    <section class="panel">
+      <div class="panel-head"><h2>Buyer RFQ &amp; Policy</h2><span class="count" id="scenario-count">3 presets</span></div>
+      <div class="panel-body">
+
+        <div class="section-label">One-click scenarios</div>
+        <div class="scenarios" id="scenarios"></div>
+
+        <div class="section-label">RFQ parameters</div>
+        <div class="field">
+          <label for="rfq-sku">SKU</label>
+          <select id="rfq-sku">
+            <option value="SKU-SCS-500">SKU-SCS-500 · Solar Cold-Chain Sensor</option>
+            <option value="SKU-VAC-100">SKU-VAC-100 · Vaccine Carrier Box</option>
+            <option value="SKU-PPE-200">SKU-PPE-200 · Nitrile Glove Case</option>
+            <option value="SKU-DIA-450">SKU-DIA-450 · Rapid Diagnostic Kit</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field"><label for="rfq-quantity">Quantity</label><input id="rfq-quantity" type="number" min="1" value="500"></div>
+          <div class="field"><label for="rfq-days">Max transit days</label><input id="rfq-days" type="number" min="1" value="7"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="rfq-budget">Max budget (USD)</label><input id="rfq-budget" type="number" min="1" value="12000"></div>
+          <div class="field"><label for="rfq-destination">Destination</label><input id="rfq-destination" value="Kampala"></div>
+        </div>
+
+        <div class="note" id="policy-preview">Policy ceilings live <b>in this browser only</b> and are never sent to a partner. <b>PolicyGuard</b> layers a declarative policy engine, an untrusted-content firewall over peer text and tool results, and ECDSA P-256 signed, hash-chained approval receipts on top of this conformant site; the raw TIN and signer stay redacted.</div>
+        <div class="note" id="zero-key-note"><b>Zero-key workbench:</b> the scenarios, <i>Run PolicyGuard check</i>, <i>Lint partner specs</i>, the Security tab and the supplier red-team range are deterministic and need no AI key. The chat runs on your own model key.</div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn primary" id="run-policy" style="flex:1">▶ Run PolicyGuard check</button>
+          <button class="btn ghost" id="save-ceilings">Save ceilings</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn ghost" id="lint-peers" style="flex:1">Lint partner specs</button>
+          <button class="btn ghost" id="reset-btn">Reset log</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CENTER: TOPOLOGY & EXECUTION ---------- -->
+    <section class="panel">
+      <div class="panel-head"><h2>Live Federated Topology &amp; Execution</h2><span class="count" id="run-clock">idle</span></div>
+      <div class="topology-wrap">
+        <svg id="topology" viewBox="0 0 400 190" role="img" aria-label="Federated topology graph">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17483c"/><stop offset="1" stop-color="#0d241e"/></linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163b30"/><stop offset="1" stop-color="#0c1f1a"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c3216"/><stop offset="1" stop-color="#211b0d"/></linearGradient>
+          </defs>
+          <path id="edge-ab" class="edge" d="M 96 88 L 292 56"/>
+          <path id="edge-ac" class="edge" d="M 96 104 L 292 142"/>
+          <g id="packets"></g>
+          <g id="node-a">
+            <circle cx="66" cy="96" r="30" fill="url(#gA)" stroke="#2bb98a" stroke-width="1.5"/>
+            <text x="66" y="94" text-anchor="middle" class="node-label">A</text>
+            <text x="66" y="108" text-anchor="middle" class="node-sub">BUYER</text>
+          </g>
+          <g id="node-b">
+            <circle cx="322" cy="52" r="28" fill="url(#gB)" stroke="#2bb98a" stroke-width="1.5"/>
+            <text x="322" y="50" text-anchor="middle" class="node-label">B</text>
+            <text x="322" y="64" text-anchor="middle" class="node-sub">SUPPLIER</text>
+          </g>
+          <g id="node-c">
+            <circle cx="322" cy="146" r="28" fill="url(#gC)" stroke="#a67c32" stroke-width="1.5"/>
+            <text x="322" y="144" text-anchor="middle" class="node-label">C</text>
+            <text x="322" y="158" text-anchor="middle" class="node-sub">FREIGHT</text>
+          </g>
+          <text x="200" y="184" text-anchor="middle" class="node-sub"> agent-manifest.json → network URL → browser runtime · zero backend </text>
+        </svg>
+      </div>
+      <div class="panel-body" style="padding-top:10px">
+        <div class="section-label">Execution stream</div>
+        <div class="timeline" id="timeline"><div class="empty">Run a scenario or ask the assistant to begin.</div></div>
+      </div>
+    </section>
+
+    <!-- ---------- RIGHT: INSPECTOR ---------- -->
+    <section class="panel">
+      <div class="panel-head"><h2>PolicyGuard Inspector</h2><span class="count" id="lint-count">2 peers</span></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="lint">Peer Lint</button>
+        <button class="tab" data-tab="security">Security</button>
+        <button class="tab" data-tab="receipt">Approvals</button>
+      </div>
+      <div class="panel-body">
+        <div class="tab-page active" id="tab-lint">
+          <div id="lint-list"><div class="empty">Lint the partner specs to validate their manifests and scan for hidden instructions.</div></div>
+        </div>
+        <div class="tab-page" id="tab-security">
+          <div class="note" id="layer-summary">PolicyGuard layer: no events yet.</div>
+          <div id="security-feed"><div class="empty">No security events yet. Policy verdicts, injection scans and approvals appear here.</div></div>
+        </div>
+        <div class="tab-page" id="tab-receipt">
+          <div class="note" id="chain-note">Approval receipts: ECDSA P-256 signatures in a hash chain.</div>
+          <div id="receipt-empty" class="empty">No authorization signed yet. Ask the assistant to authorize a commitment after PolicyGuard passes.</div>
+          <div id="receipt-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= ASSISTANT ================= -->
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the PolicyGuard Buyer Desk</h2>
+    <p>Ask for a quote across Meridian Supply and Riftline Freight, run the PolicyGuard check, lint a partner's public files, and authorize the commitment.</p>
+    <p class="assistant-note">The chat needs your own model key (⚙ AI model settings below); the zero-key workbench above needs none. Your messages and this page's data go to the LLM provider you choose. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer class="statusbar">
+    <span>spec_profile <b style="color:var(--teal)">worldwide-agentic-web-mvp-0.3</b></span>
+    <span class="sep">│</span>
+    <span>origin A <b id="origin-a-url">localhost:3001</b></span>
+    <span class="sep">│</span>
+    <span id="status-policy">policy: browser-local</span>
+    <span class="sep">│</span>
+    <span id="status-events">0 events</span>
+    <span class="topbar-spacer"></span>
+    <span>PolicyGuard · Open Agentic Web Challenge</span>
+  </footer>
+</div>
+<div id="toasts"></div>
+</body>
+</html>

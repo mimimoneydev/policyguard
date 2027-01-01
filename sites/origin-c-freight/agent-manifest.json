@@ -1,0 +1,79 @@
+{
+  "brand": "Riftline Freight Assistant",
+  "networks": [
+    {
+      "name": "riftline_freight",
+      "front_man": "freight_desk",
+      "hocon": "./riftline_freight.network.json",
+      "description": "Ask about corridors, freight and duty quotes and export compliance, and book a waybill slot.",
+      "tags": [
+        "agentified-website",
+        "policyguard-mesh"
+      ],
+      "sample_queries": [
+        "Which corridors do you operate, and how long does Mombasa to Kampala take?",
+        "Quote freight and duty for 200 kg worth $9,250 from Mombasa to Kampala.",
+        "Is HS code 9026.20 clear for export from KE to UG?",
+        "Book a waybill slot on that corridor for the quote."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner networks. Its action bridge shares the read actions with the buyer origin listed in bridge/bridge-actions.js; everything else runs on this site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "riftline_freight",
+    "front_man": "freight_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "riftline_freight",
+        "front_man": "freight_desk",
+        "aliases": [
+          "riftline_freight",
+          "freight_desk"
+        ],
+        "url": "riftline_freight"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_freight_state",
+      "calculate_freight_and_duty",
+      "verify_export_compliance",
+      "book_waybill_slot"
+    ]
+  }
+}

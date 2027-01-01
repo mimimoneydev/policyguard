@@ -1,0 +1,89 @@
+{
+  "intro": 12.0,
+  "outro": 11.0,
+  "screen": 90.0,
+  "fps": 30,
+  "chapters": [
+    {
+      "id": "zerokey",
+      "start": 0.0,
+      "end": 16.0,
+      "number": "01",
+      "title": "Zero-key workbench: block, lint, sign",
+      "pill": 6.4
+    },
+    {
+      "id": "verify",
+      "start": 16.0,
+      "end": 25.5,
+      "number": "02",
+      "title": "Offline verifier: valid, then tampered",
+      "pill": 6.0
+    },
+    {
+      "id": "redteam",
+      "start": 25.5,
+      "end": 37.0,
+      "number": "03",
+      "title": "Red-team range: firewall on live catalog",
+      "pill": 6.4
+    },
+    {
+      "id": "freight",
+      "start": 37.0,
+      "end": 44.0,
+      "number": "04",
+      "title": "Freight: live FX, World Bank LPI, HS codes",
+      "pill": 5.2
+    },
+    {
+      "id": "flow1",
+      "start": 44.0,
+      "end": 61.5,
+      "number": "05",
+      "title": "Partner networks, after consent",
+      "pill": 6.0
+    },
+    {
+      "id": "flow2",
+      "start": 61.5,
+      "end": 78.0,
+      "number": "06",
+      "title": "PolicyGuard gate & approval receipt",
+      "pill": 7.2
+    },
+    {
+      "id": "reserve",
+      "start": 78.0,
+      "end": 90.0,
+      "number": "07",
+      "title": "Human-approved reservation",
+      "pill": 6.4
+    }
+  ],
+  "zooms": [
+    {
+      "in": 62.85,
+      "full": 63.45,
+      "hold": 65.15,
+      "out": 65.75,
+      "scale": 1.42
+    },
+    {
+      "in": 83.62,
+      "full": 84.22,
+      "hold": 85.72,
+      "out": 86.32,
+      "scale": 1.42
+    }
+  ],
+  "narration": {
+    "lead": 0.45,
+    "intro": {
+      "start": 1.15
+    },
+    "outro": {
+      "lead": 0.45
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "scenes": [
+    {
+      "id": "intro",
+      "text": "PolicyGuard. A zero-dependency security layer for conformant agentic websites, shown on a three-origin procurement mesh."
+    },
+    {
+      "id": "zerokey",
+      "text": "No AI key needed. Step one: the policy engine blocks a twenty-six thousand dollar request against a twelve-thousand ceiling. Step two: lint both partners, and the firewall strips hidden instructions from their catalog. All deterministic, with no model in the loop."
+    },
+    {
+      "id": "verify",
+      "text": "The verifier runs the same checks in the browser. Load the sample chain: valid. Tamper with one receipt: invalid."
+    },
+    {
+      "id": "redteam",
+      "text": "Meridian Supply ships a red-team range. Turn the rogue catalog on, and scan: every payload is caught, the hidden instruction stripped, the vectors logged."
+    },
+    {
+      "id": "freight",
+      "text": "Riftline Freight: landed cost with a live dollar rate, the World Bank logistics index, and HS codes."
+    },
+    {
+      "id": "flow1",
+      "text": "The buyer's orchestrator plans a quote for five hundred cold-chain sensors. It calls Meridian Supply only after the visitor approves the consent card. Stock is checked and quoted. Freight and duty come next, again after consent."
+    },
+    {
+      "id": "flow2",
+      "text": "Landed cost: eleven thousand two hundred ten dollars, five days transit. PolicyGuard's policy engine returns PASS. The policy auditor asks to authorize the commitment. The visitor confirms: the receipt is signed with an ECDSA key and hash-chained. The Security tab logs it."
+    },
+    {
+      "id": "reserve",
+      "text": "Finally, on the supplier's own site: the stock controller reserves inventory only after the visitor confirms. The allocation appears on the storefront, with its own approval receipt."
+    },
+    {
+      "id": "outro",
+      "text": "Three conformant origins. One security layer. PolicyGuard: a policy engine, an untrusted-content firewall, and ECDSA-signed approvals in a hash chain."
+    }
+  ]
+}

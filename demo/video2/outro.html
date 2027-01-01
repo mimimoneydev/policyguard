@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolicyGuard — outro</title>
+<style>
+  :root {
+    --bg: #050a11;
+    --ink: #f2f8fc;
+    --muted: #9db2c2;
+    --faint: #5e7a8e;
+    --teal: #2dd4bf;
+    --teal-bright: #5eead4;
+    --sans: "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: #050a11; color: var(--ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0; will-change: transform, opacity; }
+  #orb1 { width: 820px; height: 820px; left: 1180px; top: -320px; background: #2dd4bf; }
+  #orb2 { width: 760px; height: 760px; left: -240px; top: 420px; background: #3b82f6; }
+  #orb3 { width: 720px; height: 720px; left: 620px; top: 640px; background: #f59e0b; }
+
+  #grid {
+    position: absolute; inset: -60px;
+    background-image: radial-gradient(rgba(148, 180, 200, 0.22) 1px, transparent 1.3px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 42%, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 80%);
+    mask-image: radial-gradient(ellipse 72% 66% at 50% 42%, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 80%);
+    opacity: 0; will-change: transform, opacity;
+  }
+
+  #frame { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .center { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+
+  .kicker { top: 116px; align-items: center; gap: 16px; }
+  .kicker span { font-family: var(--mono); font-size: 20px; letter-spacing: 0.30em; color: #5eead4; white-space: nowrap; }
+  .kicker i { display: block; width: 34px; height: 2px; background: linear-gradient(90deg, rgba(94, 234, 212, 0.15), #5eead4); border-radius: 2px; }
+  .kicker i:last-child { background: linear-gradient(90deg, #5eead4, rgba(94, 234, 212, 0.15)); }
+
+  .headline { top: 164px; flex-direction: column; align-items: center; text-align: center; }
+  .hwrap { position: relative; display: inline-block; }
+  .hwrap .mask span { font-size: 92px; line-height: 1.08; letter-spacing: -0.032em; font-weight: 700; }
+  .mask { overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+  .mask span { display: block; white-space: nowrap; will-change: transform; }
+  #h1 { color: #f4fafd; }
+  .grad {
+    background: linear-gradient(94deg, #f4fafd 0%, #b6f7ee 42%, #2dd4bf 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sheen {
+    position: absolute; left: 0; top: 0; width: 420px; height: 100%; opacity: 0;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.05) 70%, transparent 100%);
+    mix-blend-mode: screen; pointer-events: none; will-change: transform, opacity;
+  }
+
+  .cards { top: 452px; gap: 28px; }
+  .card {
+    position: relative; width: 468px; height: 238px; padding: 30px 34px 28px; border-radius: 22px;
+    background: linear-gradient(180deg, rgba(12, 26, 38, 0.88), rgba(7, 16, 25, 0.88));
+    border: 1px solid rgba(148, 180, 200, 0.18);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden; will-change: transform, opacity;
+  }
+  .card .accent { position: absolute; left: 34px; right: 34px; top: 0; height: 2px; background: linear-gradient(90deg, #5eead4, rgba(94, 234, 212, 0)); transform-origin: 0 50%; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; }
+  .icon {
+    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+    background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(94, 234, 212, 0.38);
+    box-shadow: 0 0 22px rgba(45, 212, 191, 0.16);
+  }
+  .icon svg { width: 24px; height: 24px; stroke: #8ff5e6; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .num { font-family: var(--mono); font-size: 17px; letter-spacing: 0.16em; color: #5eead4; }
+  .card h3 { margin-top: 22px; font-size: 30px; font-weight: 600; letter-spacing: -0.015em; color: #edf6fb; }
+  .card p { margin-top: 10px; font-size: 20px; line-height: 1.5; color: #93a9ba; letter-spacing: 0.002em; }
+
+  .divider { top: 738px; }
+  .divider i { display: block; width: 72px; height: 1px; background: linear-gradient(90deg, transparent, rgba(94, 234, 212, 0.7), transparent); }
+
+  .lockup { top: 766px; align-items: center; gap: 18px; }
+  .mark {
+    width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(45, 212, 191, 0.24), rgba(45, 212, 191, 0.05));
+    border: 1px solid rgba(94, 234, 212, 0.55);
+    box-shadow: 0 0 26px rgba(45, 212, 191, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: 0.04em; color: #8ff5e6;
+  }
+  .lockup b { font-size: 43px; font-weight: 600; letter-spacing: -0.02em; color: #eef6fb; }
+  .lockup b .amp { color: var(--teal-bright); font-weight: 500; }
+
+  .subline { top: 852px; }
+  .subline span { font-family: var(--mono); font-size: 18px; letter-spacing: 0.18em; color: #7e97aa; }
+
+  .foot { position: absolute; bottom: 40px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.13em; color: #5e7a8e; }
+  #foot-l { left: 72px; }
+  #foot-r { right: 72px; }
+
+  #blackout { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" id="orb1"></div>
+  <div class="orb" id="orb2"></div>
+  <div class="orb" id="orb3"></div>
+  <div id="grid"></div>
+
+  <div id="frame">
+    <div class="center kicker" id="kicker"><i></i><span>THE SECURITY LAYER ON TOP OF THE CONFORMANT SITE</span><i></i></div>
+
+    <div class="center headline">
+      <div class="hwrap" id="hwrap">
+        <div class="mask"><span id="h1">Three conformant origins.</span></div>
+        <div class="mask"><span id="h2" class="grad">One security layer.</span></div>
+        <div class="sheen" id="sheen"></div>
+      </div>
+    </div>
+
+    <div class="center cards" id="cards">
+      <div class="card">
+        <div class="accent"></div>
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg></div>
+          <span class="num">01</span>
+        </div>
+        <h3>Deterministic policy engine</h3>
+        <p>Budget, delivery and compliance rules from a versioned policy document, evaluated with no model call.</p>
+      </div>
+      <div class="card">
+        <div class="accent"></div>
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z" /></svg></div>
+          <span class="num">02</span>
+        </div>
+        <h3>Untrusted-content firewall</h3>
+        <p>Bidi overrides, zero-width characters, Unicode tags and override phrases stripped from peer text and tool results.</p>
+      </div>
+      <div class="card">
+        <div class="accent"></div>
+        <div class="top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1z" /><path d="M9.5 9h5M9.5 13h3.5" /></svg></div>
+          <span class="num">03</span>
+        </div>
+        <h3>ECDSA-signed approvals</h3>
+        <p>Every irreversible action confirmed by the visitor, signed with ECDSA P-256 and hash-chained to the last receipt.</p>
+      </div>
+    </div>
+
+    <div class="center divider" id="divider"><i></i></div>
+
+    <div class="center lockup" id="lockup">
+      <div class="mark">PG</div>
+      <b>PolicyGuard</b>
+    </div>
+
+    <div class="center subline" id="subline"><span>OPEN AGENTIC WEB CHALLENGE · MVP 0.3</span></div>
+
+    <div class="foot" id="foot-l">worldwide-agentic-web-mvp-0.3</div>
+    <div class="foot" id="foot-r">policyguard-layer · zero dependencies · one wrapper</div>
+  </div>
+
+  <div id="blackout"></div>
+</div>
+
+<script>
+(() => {
+  const FPS = 30;
+  const DUR = 11.0;
+  const $ = (id) => document.getElementById(id);
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, start, dur) => clamp01((t - start) / dur);
+  const E = {
+    outCubic: (x) => 1 - Math.pow(1 - x, 3),
+    outExpo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+    inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+    outBack: (x) => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+  };
+
+  const stage = $('stage');
+  const frame = $('frame');
+  const orbs = [
+    { el: $('orb1'), ax: 46, ay: 32, ph: 0.4, sp: 0.28, o: 0.26, d: 0.0 },
+    { el: $('orb2'), ax: 44, ay: 30, ph: 2.1, sp: 0.24, o: 0.20, d: 0.15 },
+    { el: $('orb3'), ax: 38, ay: 26, ph: 4.0, sp: 0.21, o: 0.15, d: 0.3 },
+  ];
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const accents = Array.from(document.querySelectorAll('.card .accent'));
+
+  window.setFrame = (f) => {
+    const t = f / FPS;
+
+    const bgIn = E.outCubic(seg(t, 0.0, 0.9));
+    stage.style.background =
+      `radial-gradient(1000px 760px at 86% 6%, rgba(45,212,191,${(0.13 * bgIn).toFixed(4)}), transparent 62%),` +
+      `radial-gradient(1000px 760px at 6% 66%, rgba(56,132,255,${(0.11 * bgIn).toFixed(4)}), transparent 64%),` +
+      `radial-gradient(900px 640px at 55% 106%, rgba(245,158,11,${(0.08 * bgIn).toFixed(4)}), transparent 62%), #050a11`;
+
+    for (const o of orbs) {
+      const p = E.outCubic(seg(t, o.d, 1.6));
+      const dx = o.ax * Math.sin(t * o.sp + o.ph);
+      const dy = o.ay * Math.cos(t * o.sp * 0.8 + o.ph);
+      o.el.style.opacity = (p * o.o).toFixed(4);
+      o.el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    }
+
+    const grid = $('grid');
+    grid.style.opacity = (0.9 * E.outCubic(seg(t, 0.2, 1.7))).toFixed(4);
+    grid.style.transform = `translate3d(${(-10 + t * 0.6).toFixed(2)}px, ${(8 + t * 0.32).toFixed(2)}px, 0)`;
+
+    // kicker
+    let p = E.outCubic(seg(t, 0.35, 0.75));
+    $('kicker').style.opacity = p.toFixed(4);
+    $('kicker').style.transform = `translate3d(0, ${((1 - p) * 14).toFixed(2)}px, 0)`;
+
+    // headline
+    p = E.outExpo(seg(t, 0.75, 1.0));
+    $('h1').style.transform = `translate3d(0, ${((1 - p) * 120).toFixed(3)}%, 0)`;
+    p = E.outExpo(seg(t, 0.98, 1.0));
+    $('h2').style.transform = `translate3d(0, ${((1 - p) * 120).toFixed(3)}%, 0)`;
+
+    // sheen across the headline
+    const sh = $('sheen');
+    const sp = seg(t, 4.8, 1.15);
+    if (sp > 0 && sp < 1) {
+      const e = E.inOutCubic(sp);
+      sh.style.opacity = '1';
+      sh.style.transform = `translate3d(${(-460 + e * 1500).toFixed(1)}px, 0, 0)`;
+    } else {
+      sh.style.opacity = '0';
+    }
+
+    // cards
+    cards.forEach((card, i) => {
+      const q = seg(t, 1.9 + i * 0.22, 0.65);
+      const e = E.outCubic(q);
+      card.style.opacity = e.toFixed(4);
+      card.style.transform = `translate3d(0, ${((1 - e) * 30).toFixed(2)}px, 0) scale(${(0.975 + 0.025 * E.outBack(q)).toFixed(4)})`;
+      accents[i].style.transform = `scaleX(${E.outCubic(seg(t, 2.05 + i * 0.22, 0.8)).toFixed(4)})`;
+    });
+
+    // divider
+    p = E.outCubic(seg(t, 3.3, 0.8));
+    $('divider').style.opacity = p.toFixed(4);
+    $('divider').firstElementChild.style.transform = `scaleX(${p.toFixed(4)})`;
+
+    // lockup
+    p = E.outCubic(seg(t, 3.45, 0.85));
+    $('lockup').style.opacity = p.toFixed(4);
+    $('lockup').style.transform = `translate3d(0, ${((1 - p) * 18).toFixed(2)}px, 0)`;
+    p = E.outCubic(seg(t, 3.75, 0.8));
+    $('subline').style.opacity = p.toFixed(4);
+    $('subline').style.transform = `translate3d(0, ${((1 - p) * 12).toFixed(2)}px, 0)`;
+
+    // footer
+    p = E.outCubic(seg(t, 0.7, 0.9));
+    $('foot-l').style.opacity = (p * 0.9).toFixed(4);
+    $('foot-r').style.opacity = (p * 0.9).toFixed(4);
+
+    // exit
+    const ex = E.inOutCubic(seg(t, 10.3, 0.65));
+    frame.style.opacity = (1 - ex).toFixed(4);
+    frame.style.transform = `scale(${(1 + 0.02 * ex).toFixed(5)})`;
+    $('blackout').style.opacity = ex.toFixed(4);
+  };
+
+  window.setFrame(0);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

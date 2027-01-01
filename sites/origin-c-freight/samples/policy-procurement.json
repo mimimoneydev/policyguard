@@ -1,0 +1,37 @@
+{
+  "id": "policyguard/procurement",
+  "version": 1,
+  "description": "Deterministic spend controls for a procurement commitment: landed-cost ceiling, delivery SLA and export compliance.",
+  "rules": [
+    {
+      "id": "budget_ceiling",
+      "code": "BUDGET_CEILING",
+      "when": {
+        "field": "total_landed_cost_usd",
+        "op": "lte",
+        "fact": "max_budget_usd"
+      },
+      "message": "Budget breach: landed cost ${total_landed_cost_usd:usd} exceeds ${max_budget_usd:usd} ceiling"
+    },
+    {
+      "id": "delivery_sla",
+      "code": "DELIVERY_SLA",
+      "when": {
+        "field": "transit_days",
+        "op": "lte",
+        "fact": "max_delivery_days"
+      },
+      "message": "SLA breach: ${transit_days:int} days exceeds ${max_delivery_days:int}-day delivery ceiling"
+    },
+    {
+      "id": "export_compliance",
+      "code": "EXPORT_COMPLIANCE",
+      "when": {
+        "field": "compliance_granted",
+        "op": "eq",
+        "value": true
+      },
+      "message": "Export compliance was not granted"
+    }
+  ]
+}

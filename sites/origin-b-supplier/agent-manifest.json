@@ -1,0 +1,79 @@
+{
+  "brand": "Meridian Supply Assistant",
+  "networks": [
+    {
+      "name": "meridian_supply",
+      "front_man": "supplier_desk",
+      "hocon": "./meridian_supply.network.json",
+      "description": "Ask about stock, prices and binding quotes, and reserve stock for a procurement order.",
+      "tags": [
+        "agentified-website",
+        "policyguard-mesh"
+      ],
+      "sample_queries": [
+        "What solar cold-chain sensors do you have, and how many are in stock?",
+        "Quote 500 SKU-SCS-500 sensors for Meridian Health Group and tell me the total.",
+        "Reserve the stock for that quote.",
+        "Can you deliver to Rotterdam, and what is the lead time?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner networks. Its action bridge shares the read actions with the buyer origin listed in bridge/bridge-actions.js; everything else runs on this site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meridian_supply",
+    "front_man": "supplier_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meridian_supply",
+        "front_man": "supplier_desk",
+        "aliases": [
+          "meridian_supply",
+          "supplier_desk"
+        ],
+        "url": "meridian_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_supplier_state",
+      "check_inventory",
+      "generate_binding_quote",
+      "lock_stock_allocation"
+    ]
+  }
+}

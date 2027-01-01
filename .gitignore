@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+*.log
+
+# rendered video intermediates (reproducible with demo/video2/render-frames.mjs / record.mjs / make_audio.py)
+demo/video2/frames/intro/
+demo/video2/frames/outro/
+demo/video2/recording-sites/
+demo/video2/preview.mp4
+demo/video2/raw-screen.mp4
+demo/video2/audio/
+demo/video2/PolicyGuard-Overview-1080p.mp4
+
+# local tooling (a symlink to a machine-local ffmpeg binary)
+.video-tools/
+
+# WorkBuddy media sidecars
+*.miora
