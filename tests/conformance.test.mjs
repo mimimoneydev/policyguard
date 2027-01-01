@@ -159,31 +159,46 @@ test('buyer declares both partner networks by URL ending in the network name', a
   const network = networks.policyguard_buyer;
   const front = agentsOf(network).find((a) => a.name === 'procurement_orchestrator');
   const partners = front.tools.filter((t) => /^https?:\/\//.test(t));
-  assert.deepEqual(partners.sort(), [
-    'http://localhost:3002/meridian_supply',
-    'http://localhost:3003/riftline_freight',
-  ].sort());
+  assert.equal(partners.length, 2, 'two partner network URLs');
+  assert.equal(partners.some((u) => u.endsWith('/meridian_supply')), true, 'supplier network URL ends in the network name');
+  assert.equal(partners.some((u) => u.endsWith('/riftline_freight')), true, 'freight network URL ends in the network name');
   for (const url of partners) {
     assert.equal(url.endsWith('/meridian_supply') || url.endsWith('/riftline_freight'), true, `${url} ends in the network name`);
     assert.ok(manifest.allowed_peers.includes(new URL(url).origin), `${url}: origin in allowed_peers`);
     assert.ok(network.link_labels[url], `${url}: link_labels entry`);
   }
+  // The dashboard's PEERS list (zero-key workbench: lint, firewall scan, red-team link)
+  // must point at the same two partner sites, with the site folder and the URL origin.
+  assert.equal(buyer.PEERS.length, 2);
+  for (const peer of buyer.PEERS) {
+    assert.ok(partners.includes(peer.network_url), `${peer.label}: PEERS network_url is one of the buyer's partner tools`);
+    assert.equal(peer.base, new URL('./', peer.network_url).href.replace(/\/+$/, ''), `${peer.label}: base is the folder that holds the partner manifest`);
+    assert.equal(peer.origin, new URL(peer.base).origin, `${peer.label}: origin is the URL origin of base`);
+    assert.equal(peer.network_url, `${peer.base}/${peer.role === 'supplier' ? 'meridian_supply' : 'riftline_freight'}`);
+    assert.equal(buyer.peerBase(peer.network_url), peer.base);
+  }
+  assert.equal(buyer.peerBase('https://host.example/team/site/meridian_supply'), 'https://host.example/team/site');
+  assert.equal(buyer.peerBase('https://host.example/meridian_supply'), 'https://host.example');
   assert.equal(manifest.peer_policy.mode, 'closed');
 });
 
 test('partner bridges share only the read actions, only with the buyer origin', async () => {
+  const callers = new Set();
   for (const [key, register] of [['supplier', registerSupplierBridge], ['freight', registerFreightBridge]]) {
     const defs = collect(register);
     assert.ok(defs.length >= 3, `${key}: bridge registers its reads`);
     for (const def of defs) {
       assert.equal(def.effect, 'read', `${key}.${def.name}: bridge shares reads only`);
       assert.equal(def.availability, 'bridge', `${key}.${def.name}: bridge availability`);
-      assert.deepEqual(def.callerOrigins, ['http://localhost:3001'], `${key}.${def.name}: caller origin`);
+      assert.equal(def.callerOrigins.length, 1, `${key}.${def.name}: exactly one caller origin`);
+      assert.match(def.callerOrigins[0], /^https?:\/\/[^/]+$/, `${key}.${def.name}: caller is an exact origin`);
+      callers.add(def.callerOrigins[0]);
     }
     const names = defs.map((d) => d.name);
     assert.equal(names.includes('lock_stock_allocation'), false, `${key}: reservation write is not shared`);
     assert.equal(names.includes('book_waybill_slot'), false, `${key}: waybill write is not shared`);
   }
+  assert.equal(callers.size, 1, 'both partner bridges accept the same single caller origin');
 });
 
 /* ---------------------------------------------------------------- *
@@ -898,6 +913,22 @@ test('set-origins rewrites partner URLs, allowed_peers and bridge CALLERS for pu
 
     assert.equal(networkUrl('https://host.example/apps/supplier/', 'meridian_supply'), 'https://host.example/apps/supplier/meridian_supply');
     assert.throws(() => normalizeBase('http://supplier.example', 'supplier'), /must be an https/);
+
+    // Sites hosted under a sub-path (GitHub Pages project site, githack, ...): the PEERS
+    // entry keeps the URL origin (for allowed_peers / CALLERS) and the full site folder.
+    const pathResult = await applyOrigins(tmp, {
+      buyer: 'https://mimimoneydev.github.io/policyguard/sites/origin-a-buyer',
+      supplier: 'https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier',
+      freight: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight',
+    });
+    assert.equal(pathResult.supplierNetworkUrl, 'https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply');
+    assert.deepEqual(pathResult.allowedPeers, ['https://raw.githack.com', 'https://rawcdn.githack.com']);
+    assert.deepEqual(pathResult.callers, ['https://mimimoneydev.github.io']);
+    const pathCore = await readFile(path.join(tmp, 'sites/origin-a-buyer/js/buyer-core.js'), 'utf8');
+    assert.ok(pathCore.includes("origin: 'https://raw.githack.com', base: 'https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier'"));
+    assert.ok(pathCore.includes("origin: 'https://rawcdn.githack.com', base: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight'"));
+    const pathBridge = await readFile(path.join(tmp, 'sites/origin-b-supplier/bridge/bridge-actions.js'), 'utf8');
+    assert.match(pathBridge, /const CALLERS = \["https:\/\/mimimoneydev\.github\.io"\];/);
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }

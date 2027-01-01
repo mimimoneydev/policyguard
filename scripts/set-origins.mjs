@@ -76,13 +76,15 @@ export async function applyOrigins(root, { buyer, supplier, freight }) {
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
   // 2b. Buyer dashboard peers (used by the zero-key workbench: lint, firewall scan, red-team link).
+  // origin = the URL origin (for allowed_peers / bridge CALLERS); base = the site folder
+  // (origin + path) that holds the partner's agent-manifest.json; network_url = base + name.
   const corePath = path.join(root, 'sites/origin-a-buyer/js/buyer-core.js');
   let core = await readFile(corePath, 'utf8');
   const beforeCore = core;
-  core = core.replace(/(role:\s*'supplier'[^}]*origin:\s*)'[^']*'([^}]*network_url:\s*)'[^']*'/,
-    `$1'${supplierOrigin}'$2'${supplierNetworkUrl}'`);
-  core = core.replace(/(role:\s*'freight'[^}]*origin:\s*)'[^']*'([^}]*network_url:\s*)'[^']*'/,
-    `$1'${freightOrigin}'$2'${freightNetworkUrl}'`);
+  core = core.replace(/\{\s*role:\s*'supplier'[^}]*\}/,
+    `{ role: 'supplier', label: 'Meridian Supply', origin: '${supplierOrigin}', base: '${supplierBase}', network_url: '${supplierNetworkUrl}' }`);
+  core = core.replace(/\{\s*role:\s*'freight'[^}]*\}/,
+    `{ role: 'freight', label: 'Riftline Freight', origin: '${freightOrigin}', base: '${freightBase}', network_url: '${freightNetworkUrl}' }`);
   if (core === beforeCore) throw new Error('origin-a-buyer/js/buyer-core.js: could not find the PEERS entries');
   await writeFile(corePath, core);
 

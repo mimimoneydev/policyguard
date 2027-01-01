@@ -409,7 +409,7 @@ if ($('zk-policy')) {
     );
   });
   const supplierPeer = PEERS.find((p) => p.role === 'supplier');
-  if (supplierPeer && $('zk-supplier-link')) $('zk-supplier-link').href = `${supplierPeer.origin}/`;
+  if (supplierPeer && $('zk-supplier-link')) $('zk-supplier-link').href = `${supplierPeer.base}/`;
 }
 
 /* ---------------- boot ---------------- */

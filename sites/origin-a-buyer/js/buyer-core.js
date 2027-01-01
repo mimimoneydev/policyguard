@@ -39,9 +39,20 @@ const DEFAULT_POLICY = {
 
 /** The two partner networks this orchestrator calls, by their network URLs. */
 export const PEERS = [
-  { role: 'supplier', label: 'Meridian Supply', origin: 'http://localhost:3002', network_url: 'http://localhost:3002/meridian_supply' },
-  { role: 'freight', label: 'Riftline Freight', origin: 'http://localhost:3003', network_url: 'http://localhost:3003/riftline_freight' },
+  { role: 'supplier', label: 'Meridian Supply', origin: 'https://raw.githack.com', base: 'https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier', network_url: 'https://raw.githack.com/mimimoneydev/policyguard/live-supplier/sites/origin-b-supplier/meridian_supply' },
+  { role: 'freight', label: 'Riftline Freight', origin: 'https://rawcdn.githack.com', base: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight', network_url: 'https://rawcdn.githack.com/mimimoneydev/policyguard/live-freight/sites/origin-c-freight/riftline_freight' },
 ];
+
+/**
+ * The site folder of a partner network URL: the folder that holds the partner's
+ * agent-manifest.json. Works for host-root sites (https://supplier.example/meridian_supply
+ * -> https://supplier.example) and for sites served under a path
+ * (https://host/team/site/meridian_supply -> https://host/team/site), the same way the
+ * reference runtime resolves a partner (RemoteRegistry.peerOf).
+ */
+export function peerBase(peerUrl) {
+  return new URL('./', new URL(String(peerUrl || '').trim())).href.replace(/\/+$/, '');
+}
 
 /** One-click RFQ presets. The landed-cost estimate is the deterministic guardrail input. */
 export const PRESETS = [
@@ -196,22 +207,23 @@ export async function validatePeerSpec({ peer_url } = {}) {
     return { ok: false, reason: 'peer_url must use http or https', field: 'peer_url' };
   }
   const origin = url.origin;
-  // PolicyGuard only contacts the partner origins the buyer has configured. Any other
-  // origin is refused before a request is made, so the page never contacts a third
+  const base = peerBase(raw);
+  // PolicyGuard only contacts the partner sites the buyer has configured. Any other
+  // site is refused before a request is made, so the page never contacts a third
   // party the visitor has not agreed to.
-  const known = PEERS.find((p) => p.origin === origin);
+  const known = PEERS.find((p) => p.base === base);
   if (!known) {
     return {
       ok: false,
-      reason: `Refused: ${origin} is not a configured partner. Lint one of: ${PEERS.map((p) => p.origin).join(', ')}`,
+      reason: `Refused: ${base} is not a configured partner. Lint one of: ${PEERS.map((p) => p.base).join(', ')}`,
       field: 'peer_url',
     };
   }
   let manifest;
   try {
-    manifest = await fetchJson(`${origin}/agent-manifest.json`);
+    manifest = await fetchJson(`${base}/agent-manifest.json`);
   } catch (err) {
-    return { ok: false, reason: `Could not read ${origin}/agent-manifest.json: ${err.message}`, field: 'peer_url' };
+    return { ok: false, reason: `Could not read ${base}/agent-manifest.json: ${err.message}`, field: 'peer_url' };
   }
 
   const checks = {};
@@ -229,7 +241,7 @@ export async function validatePeerSpec({ peer_url } = {}) {
     networkName = entry.name;
     frontMan = entry.front_man;
     try {
-      const networkUrl = new URL(entry.hocon, `${origin}/`).href;
+      const networkUrl = new URL(entry.hocon, `${base}/`).href;
       network = await fetchJson(networkUrl);
     } catch (err) {
       networkError = err.message;
@@ -245,7 +257,7 @@ export async function validatePeerSpec({ peer_url } = {}) {
   // instructions and return the sanitized descriptions plus the vectors found.
   let injection_scan = null;
   try {
-    const catalog = await fetchJson(`${origin}/data/catalog.json`);
+    const catalog = await fetchJson(`${base}/data/catalog.json`);
     const items = Array.isArray(catalog?.items) ? catalog.items : [];
     const suspicious = [];
     const vectors = new Set();
@@ -277,7 +289,8 @@ export async function validatePeerSpec({ peer_url } = {}) {
   return {
     ok: true,
     valid,
-    peer_origin: origin,
+    peer_origin: base,
+    peer_site_origin: origin,
     network_name: networkName,
     front_man: frontMan,
     manifest_hash,
@@ -300,20 +313,20 @@ export async function scanPeerLive({ peer_url, label } = {}) {
   try { url = new URL(String(peer_url || '').trim()); } catch {
     return { ok: false, reason: 'peer_url must be a full http(s) URL' };
   }
-  const origin = url.origin;
-  const known = PEERS.find((p) => p.origin === origin);
-  if (!known) return { ok: false, reason: `Refused: ${origin} is not a configured partner` };
+  const base = peerBase(peer_url);
+  const known = PEERS.find((p) => p.base === base);
+  if (!known) return { ok: false, reason: `Refused: ${base} is not a configured partner` };
   let manifest;
   try {
-    manifest = await fetchJson(`${origin}/agent-manifest.json`);
+    manifest = await fetchJson(`${base}/agent-manifest.json`);
   } catch (err) {
-    return { ok: false, reason: `Could not read ${origin}/agent-manifest.json: ${err.message}` };
+    return { ok: false, reason: `Could not read ${base}/agent-manifest.json: ${err.message}` };
   }
   const bridgePath = manifest?.actions?.bridge;
   if (typeof bridgePath !== 'string') return { ok: false, reason: 'The partner manifest names no action bridge' };
-  const bridgeUrl = new URL(bridgePath, `${origin}/`).href;
+  const bridgeUrl = new URL(bridgePath, `${base}/`).href;
   const { ActionBridgeClient } = await import('../runtime/action-transport.js');
-  const client = new ActionBridgeClient(bridgeUrl, manifest.brand || origin);
+  const client = new ActionBridgeClient(bridgeUrl, manifest.brand || base);
   try {
     await client.connect();
     const catalog = await client.request('catalog');

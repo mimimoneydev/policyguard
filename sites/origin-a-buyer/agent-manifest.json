@@ -24,8 +24,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:3002",
-    "http://localhost:3003"
+    "https://raw.githack.com",
+    "https://rawcdn.githack.com"
   ],
   "peer_policy": {
     "mode": "closed",
