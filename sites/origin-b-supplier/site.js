@@ -1,5 +1,5 @@
 // Mounts the Meridian Supply assistant inside the storefront page.
-// Load it with: <script type="module" src="/site.js"></script>
+// Load it with: <script type="module" src="./site.js"></script>
 // The page needs the mount markup from the assistant section in index.html.
 //
 // The runtime's own confirmation dialog is kept for irreversible actions: before

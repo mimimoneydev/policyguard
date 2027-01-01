@@ -398,12 +398,12 @@ if ($('zk-policy')) {
     if (receiptTab) receiptTab.click();
     const chain = await verifyAuthorizationChain();
     if (!chain.length) {
-      setZkStatus('<b>Step 3</b> No approvals signed yet in this browser — the chain verifies live as soon as the policy auditor signs one (chat, needs a model key). The signing key and policy digest are ready; try <a href="/verify.html">verify.html</a> with the sample chain.', '');
+      setZkStatus('<b>Step 3</b> No approvals signed yet in this browser — the chain verifies live as soon as the policy auditor signs one (chat, needs a model key). The signing key and policy digest are ready; try <a href="./verify.html">verify.html</a> with the sample chain.', '');
       return;
     }
     setZkStatus(
       chain.valid
-        ? `<b>Step 3 ✓</b> Signature chain: ${chain.length} receipt${chain.length === 1 ? '' : 's'} · ECDSA P-256 · verified ✓ · pinned key ${String(chain.pinned_key || '').slice(0, 16)}… · head ${String(chain.head).slice(0, 16)}… — inspect the Approvals tab or <a href="/verify.html">verify a receipt</a>.`
+        ? `<b>Step 3 ✓</b> Signature chain: ${chain.length} receipt${chain.length === 1 ? '' : 's'} · ECDSA P-256 · verified ✓ · pinned key ${String(chain.pinned_key || '').slice(0, 16)}… · head ${String(chain.head).slice(0, 16)}… — inspect the Approvals tab or <a href="./verify.html">verify a receipt</a>.`
         : `<b>Step 3 ✗</b> chain broken at receipt #${chain.broken_at} (${chain.reason}).`,
       chain.valid ? 'ok' : 'warn',
     );

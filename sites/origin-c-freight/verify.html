@@ -53,7 +53,7 @@
     <div class="mark">PG</div>
     <div><h1>PolicyGuard · Verify a receipt</h1><div class="sub">offline verifier · Web Crypto in your browser · no key, no server, no model</div></div>
     <div class="spacer"></div>
-    <span class="pill"><a href="/">← Buyer desk</a></span>
+    <span class="pill"><a href="./">← Buyer desk</a></span>
     <span class="pill" id="lib-version">policy-guard</span>
   </header>
 
@@ -107,7 +107,7 @@ let policyHash = null;
 async function loadPolicy() {
   if (policyDoc) return;
   try {
-    const res = await fetch('/samples/policy-procurement.json', { cache: 'no-store' });
+    const res = await fetch('./samples/policy-procurement.json', { cache: 'no-store' });
     if (res.ok) { policyDoc = await res.json(); policyHash = await policyDigest(policyDoc); }
   } catch { /* policy check optional */ }
 }
@@ -197,7 +197,7 @@ async function verify() {
 $('btn-verify').addEventListener('click', verify);
 
 $('btn-sample').addEventListener('click', async () => {
-  const res = await fetch('/samples/receipt-chain.json', { cache: 'no-store' });
+  const res = await fetch('./samples/receipt-chain.json', { cache: 'no-store' });
   $('input').value = JSON.stringify(await res.json(), null, 2);
   await verify();
 });

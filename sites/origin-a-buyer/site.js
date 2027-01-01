@@ -1,5 +1,5 @@
 // Mounts the PolicyGuard Buyer Desk assistant inside the dashboard page.
-// Load it with: <script type="module" src="/site.js"></script>
+// Load it with: <script type="module" src="./site.js"></script>
 // The page needs the mount markup from the assistant section in index.html.
 //
 // The runtime's own dialogs are kept: the consent card asks before any partner network
