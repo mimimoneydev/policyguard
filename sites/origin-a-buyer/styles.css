@@ -324,3 +324,43 @@ pre.payload { margin: 5px 0 0; font: 10px var(--mono); color: #9ab6cc; white-spa
 .zk-status a { color: var(--cyan); text-decoration: none; }
 .zk-status a:hover { text-decoration: underline; }
 @media (max-width: 900px) { .zk-band { padding: 10px 12px; gap: 10px; } }
+
+/* ---------- Wedge: what PolicyGuard is, in one line ---------- */
+.pill.link { color: var(--cyan); text-decoration: none; border-color: #24404f; }
+.pill.link:hover { border-color: var(--cyan); }
+.wedge {
+  flex: 0 0 auto; display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+  padding: 11px 20px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #0b1724, #0c1b28 55%, #0b1622);
+}
+.wedge-copy { flex: 1 1 460px; min-width: 300px; }
+.wedge-kicker { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.wedge-line { margin: 4px 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--text); max-width: 78ch; }
+.wedge-line b { color: #fff; }
+.wedge-cta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.wedge-cta .btn { text-decoration: none; display: inline-flex; align-items: center; }
+.wedge details { margin-top: 7px; }
+.wedge details summary { cursor: pointer; font: 10.5px var(--mono); color: var(--cyan); }
+.wedge-code {
+  margin: 7px 0 0; padding: 8px 10px; background: #0a121b; border: 1px solid var(--line);
+  border-radius: 8px; font: 10px/1.5 var(--mono); color: #a9c7dd; overflow-x: auto; white-space: pre;
+}
+.wedge-table {
+  flex: 0 1 560px; min-width: 300px; display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 10.5px;
+  background: #0b141d;
+}
+.wedge-table .h {
+  padding: 5px 10px; font: 9.5px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); background: #0d1823; border-bottom: 1px solid var(--line);
+}
+.wedge-table .h.adds { color: var(--teal); }
+.wedge-table .c { padding: 5px 10px; border-top: 1px solid var(--line-soft); color: var(--muted); }
+.wedge-table .c.adds { color: var(--text); border-left: 1px solid var(--line); }
+.wedge-table .c.adds::before { content: "+ "; color: var(--teal); font-weight: 700; }
+.zk-band.flash { box-shadow: inset 0 0 0 2px var(--teal); transition: box-shadow .25s; }
+@media (max-width: 900px) {
+  .wedge { padding: 10px 12px; gap: 10px; }
+  .wedge-table { grid-template-columns: 1fr; }
+  .wedge-table .c.adds { border-left: 0; }
+}

@@ -24,6 +24,7 @@
     <span class="pill"><span class="dot"></span>riftline_freight · MVP 0.3</span>
     <span class="pill good" id="chain-badge"><span class="dot"></span>chain: no receipts yet</span>
     <a class="pill link" href="./verify.html" target="_blank" rel="noopener">Verify a receipt ↗</a>
+    <a class="pill link" href="./integrate.html" target="_blank" rel="noopener">Use it on your site ↗</a>
   </header>
 
   <section class="hero">
@@ -44,7 +45,18 @@
     <div class="stat"><span class="k">Signing key (key_id)</span><span class="v mono" id="stat-key">—</span></div>
   </section>
 
-  <div class="note">East Africa and global lanes are quoted from <b>/data/corridors.json</b>. Reference anchors live in <b>/data/reference.json</b> (WCO HS 2022 chapter titles, dated FX and LPI snapshots, source URLs). Corridor rates and duty percentages are demo data.</div>
+  <details class="note prov">
+    <summary>Data provenance — what is real and what is demo data</summary>
+    <table>
+      <tr><th>Field</th><th>Source</th><th>Kind</th></tr>
+      <tr><td>USD → UGX / KES reference rate</td><td>open.er-api.com/v6/latest/USD · cached 12 h · dated snapshot fallback (2026-12-25)</td><td>live</td></tr>
+      <tr><td>Logistics Performance Index</td><td>World Bank API, indicator LP.LPI.OVRL.XQ (KE 2.81·2018, UG 2.58·2018, TZ 2.99·2016, NL 4.10·2022)</td><td>official snapshot</td></tr>
+      <tr><td>HS chapter titles</td><td>WCO HS 2022 chapter list</td><td>official</td></tr>
+      <tr><td>Port / city codes</td><td>UN/LOCODE (MBA, KLA, NBO, RTM, JUB, DAR, DOD)</td><td>official</td></tr>
+      <tr><td>Corridor rates, duty percentages, transit days, cargo values</td><td>demo fixtures in /data/corridors.json and /data/catalog.json</td><td>synthetic</td></tr>
+    </table>
+    <div class="prov-src">All anchors, snapshot dates and source URLs: <b>/data/reference.json</b>.</div>
+  </details>
 
   <div class="grid">
     <div class="col">

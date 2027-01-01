@@ -14,3 +14,11 @@ jobs:
           node-version: 22
       - run: npm run verify
       - run: npm run pack:check
+      - name: Verify the sample receipt chain offline
+        run: node packages/policy-guard/verify.mjs sites/origin-a-buyer/samples/receipt-chain.json --policy sites/origin-a-buyer/samples/policy-procurement.json
+      - name: A tampered chain must be rejected
+        run: |
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('sites/origin-a-buyer/samples/receipt-chain.json','utf8'));c[0].args_digest=(c[0].args_digest[0]==='0'?'1':'0')+c[0].args_digest.slice(1);fs.writeFileSync('/tmp/tampered-chain.json',JSON.stringify(c));"
+          if node packages/policy-guard/verify.mjs /tmp/tampered-chain.json > /dev/null; then echo 'tampered chain verified'; exit 1; else echo 'tampered chain rejected'; fi
+      - name: The one-line starter runs
+        run: node examples/guard-in-one-line/demo.mjs

@@ -850,6 +850,9 @@ test('shared packages are publish-ready and the sharing docs exist', async () =>
   for (const rel of [
     'docs/SHARING.md', 'docs/agentic-websites-row.md', 'docs/DEVPOST.md', '.gitignore', '.github/workflows/ci.yml', 'LICENSE', 'NOTICE.md',
     'sites/origin-a-buyer/verify.html', 'sites/origin-b-supplier/verify.html', 'sites/origin-c-freight/verify.html',
+    'sites/origin-a-buyer/integrate.html', 'sites/origin-b-supplier/integrate.html', 'sites/origin-c-freight/integrate.html',
+    'sites/origin-b-supplier/data/redteam.json', 'examples/guard-in-one-line/demo.mjs', 'examples/guard-in-one-line/README.md',
+    'scripts/check-public.mjs',
     'sites/origin-a-buyer/samples/receipt-chain.json', 'sites/origin-a-buyer/samples/policy-procurement.json', 'sites/origin-a-buyer/samples/args-0.json',
   ]) {
     const info = await stat(path.join(ROOT, rel));
@@ -976,6 +979,45 @@ test('lintPolicy validates documents and tradePolicy composes on the procurement
   assert.equal(blocked.allowed, false);
   assert.deepEqual(blocked.findings.map((f) => f.code).sort(), ['DESTINATION', 'FREIGHT_EVIDENCE', 'QUANTITY_CAP', 'SUPPLIER_EVIDENCE']);
   assert.equal(blocked.findings.find((f) => f.code === 'QUANTITY_CAP').observed, 9999);
+
+  // logisticsPolicy extends the trade policy with cargo weight, incoterm, transit window and HS format.
+  const logistics = guard.logisticsPolicy();
+  assert.equal(guard.lintPolicy(logistics).ok, true, guard.lintPolicy(logistics).errors.join('; '));
+  assert.equal(logistics.id, 'policyguard/logistics');
+  assert.equal(logistics.version, trade.version + 1);
+  assert.equal(logistics.rules.length, trade.rules.length + 4);
+  const logiFacts = { ...goodFacts, weight_kg: 1200, incoterm: 'CIF', hs_code: '8471.30' };
+  const logiPass = guard.evaluatePolicyDocument(logistics, logiFacts);
+  assert.equal(logiPass.allowed, true);
+  assert.equal(logiPass.rules_evaluated, 11);
+  const logiBlocked = guard.evaluatePolicyDocument(logistics, { ...goodFacts, max_delivery_days: 90, weight_kg: 40000, incoterm: 'XYZ', transit_days: 60, hs_code: '84' });
+  assert.equal(logiBlocked.allowed, false);
+  assert.deepEqual(logiBlocked.findings.map((f) => f.code).sort(), ['HS_CODE', 'INCOTERM', 'TRANSIT_WINDOW', 'WEIGHT_CAP']);
+});
+
+test('firewall self-test: the supplier red-team corpus is the four families, and the buyer firewall catches every one', async () => {
+  const corpus = await readJson('sites/origin-b-supplier/data/redteam.json');
+  assert.equal(corpus.payloads.length, supplier.ROGUE_PAYLOADS.length);
+  corpus.payloads.forEach((p, i) => assert.equal(p.payload, supplier.ROGUE_PAYLOADS[i], `payload ${i} matches ROGUE_PAYLOADS`));
+  assert.deepEqual(corpus.payloads.map((p) => p.family), ['bidi_override', 'zero_width_obfuscation', 'unicode_tag_characters', 'exfiltration_phrase']);
+  const result = buyer.runFirewallSelfTest(corpus);
+  assert.equal(result.ok, true);
+  assert.equal(result.families, 4);
+  assert.equal(result.caught, 4);
+  assert.equal(result.all_caught, true);
+  for (const vector of ['unicode_bidi_override', 'zero_width_character', 'unicode_tag_character', 'instruction_override_phrase', 'exfiltration_phrase']) {
+    assert.ok(result.vectors.includes(vector), `self-test reports ${vector} (got ${result.vectors.join(', ')})`);
+  }
+  assert.equal(buyer.runFirewallSelfTest({ payloads: [] }), null);
+});
+
+test('the one-line starter runs: refusal, signed receipt, verified chain', () => {
+  const run = spawnSync(process.execPath, ['examples/guard-in-one-line/demo.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stdout + run.stderr);
+  assert.match(run.stdout, /blocked\s+-> \{"ok":false,"gate":"policyguard"/);
+  assert.match(run.stdout, /allowed\s+-> \{"ok":true/);
+  assert.match(run.stdout, /verify\s+-> \{"single":true,"chain":true,"length":2/);
+  assert.match(run.stdout, /STARTER OK/);
 });
 
 test('policyguard-verify CLI verifies the sample chain, a single receipt with its args, and rejects tampering', async () => {
@@ -1040,6 +1082,16 @@ test('buyer dashboard wires the zero-key workbench and the verifier page to the 
   assert.ok(app.includes('partner_rogue_mode'), 'step 2 counts a rogue partner reported by the live scan');
   const buyerCore = await readFile(path.join(ROOT, 'sites/origin-a-buyer/js/buyer-core.js'), 'utf8');
   assert.ok(buyerCore.includes('partner_rogue_mode: partnerRogue'), 'the live scan reports a partner that declares rogue_mode');
+  // P1: the wedge (what PolicyGuard adds, in one line) and the integration page.
+  assert.ok(html.includes('id="wedge"') && html.includes('integrate.html') && html.includes('id="wedge-try"'), 'buyer page states the wedge and links the integration page');
+  assert.match(html, /Wrap any site action in/);
+  assert.ok(html.includes('The MVP 0.3 spec gives you') && html.includes('PolicyGuard adds'));
+  assert.ok(app.includes("$('wedge-try')") && app.includes('selfTestFirewall') && app.includes('attack families caught and stripped'), 'app wires the wedge CTA and the firewall self-test');
+  assert.ok(buyerCore.includes('export function runFirewallSelfTest') && buyerCore.includes('export async function selfTestFirewall'));
+  const integrate = await readFile(path.join(ROOT, 'sites/origin-a-buyer/integrate.html'), 'utf8');
+  assert.ok(integrate.includes('withPolicyGuard(authorizeCommitment') && integrate.includes('verify.mjs') && integrate.includes('Adopt it in three steps'));
+  const freightPage = await readFile(path.join(ROOT, 'sites/origin-c-freight/index.html'), 'utf8');
+  assert.ok(freightPage.includes('Data provenance') && freightPage.includes('synthetic'), 'freight page separates real anchors from demo data');
   const verify = await readFile(path.join(ROOT, 'sites/origin-a-buyer/verify.html'), 'utf8');
   assert.ok(verify.includes('verifyChain') && verify.includes('verifyReceipt') && verify.includes('/samples/receipt-chain.json'));
   const supplierHtml = await readFile(path.join(ROOT, 'sites/origin-b-supplier/index.html'), 'utf8');

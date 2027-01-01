@@ -447,6 +447,46 @@ export function tradePolicy() {
   });
 }
 
+/**
+ * Logistics policy for a booking or waybill: the trade policy plus a cargo weight cap,
+ * accepted incoterms, a transit window and the HS-code format.
+ * Use with facts such as { total_landed_cost_usd, max_budget_usd, transit_days,
+ * max_delivery_days, compliance_granted, destination_country, quantity,
+ * supplier_quote_digest, freight_route_id, weight_kg, incoterm, hs_code }.
+ */
+export function logisticsPolicy() {
+  return extendPolicy(tradePolicy(), {
+    id: 'policyguard/logistics',
+    description: 'Trade policy plus cargo weight cap, accepted incoterms, transit window and HS code format.',
+    rules: [
+      {
+        id: 'weight_cap',
+        code: 'WEIGHT_CAP',
+        when: { field: 'weight_kg', op: 'between', value: [0.01, 25000] },
+        message: 'Cargo weight ${weight_kg} kg is outside the 0.01–25000 kg range',
+      },
+      {
+        id: 'incoterm_allowed',
+        code: 'INCOTERM',
+        when: { field: 'incoterm', op: 'in', value: ['EXW', 'FOB', 'CIF', 'DAP', 'DDP'] },
+        message: 'Incoterm ${incoterm} is not accepted',
+      },
+      {
+        id: 'transit_window',
+        code: 'TRANSIT_WINDOW',
+        when: { field: 'transit_days', op: 'between', value: [1, 45] },
+        message: 'Transit of ${transit_days:int} days is outside the 1–45 day window',
+      },
+      {
+        id: 'hs_code_format',
+        code: 'HS_CODE',
+        when: { field: 'hs_code', op: 'matches', value: '^\\d{4}(\\.\\d{2})?$' },
+        message: 'HS code ${hs_code} is not a 4- or 6-digit heading',
+      },
+    ],
+  });
+}
+
 /** SHA-256 digest of a policy document (stable for a given document). */
 export async function policyDigest(policy = procurementPolicy()) {
   return sha256Hex(canonicalJSON(policy));
@@ -829,7 +869,7 @@ export function withPolicyGuard(definition, options = {}) {
 export default {
   POLICY_GUARD_VERSION, SIGNATURE_ALG, RECEIPT_VERSION, POLICY_OPS,
   canonicalJSON, sha256Hex, foldText, scanText, sanitizeDeep,
-  evaluatePolicyDocument, lintPolicy, extendPolicy, procurementPolicy, tradePolicy, policyDigest, evaluatePolicy,
+  evaluatePolicyDocument, lintPolicy, extendPolicy, procurementPolicy, tradePolicy, logisticsPolicy, policyDigest, evaluatePolicy,
   generateSigningKey, exportPublicKeyJwk, exportKeyPair, importKeyPairJwk, keyIdOf,
   createApproval, verifyApproval, verifyReceipt, verifyChain, withPolicyGuard,
 };

@@ -133,3 +133,12 @@ code { font-family: var(--mono); font-size: 10px; }
   .hero { flex-direction: column; align-items: flex-start; }
   .hero-actions { min-width: 0; max-width: none; width: 100%; }
 }
+
+/* ---------- Data provenance ---------- */
+.prov summary { cursor: pointer; color: var(--accent-2, #7fd7ff); font: 11px var(--mono); }
+.prov table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; }
+.prov th { text-align: left; font: 9.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line, #1c2c36); }
+.prov td { padding: 5px 8px; border-bottom: 1px solid var(--line-soft, #16232c); color: var(--text, #dbe7f3); vertical-align: top; }
+.prov td:last-child { font: 10px var(--mono); color: var(--muted); white-space: nowrap; }
+.prov tr:last-child td { border-bottom: none; }
+.prov-src { margin-top: 6px; font-size: 11px; color: var(--muted); }

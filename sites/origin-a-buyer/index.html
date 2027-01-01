@@ -24,12 +24,44 @@
 
     <span class="pill" id="pill-mesh"><span class="dot"></span><span id="pill-mesh-text">Mesh: 2 partner networks</span></span>
     <span class="pill good" id="pill-policy"><span class="dot"></span><span id="pill-policy-text">PolicyGuard: active</span></span>
+    <a class="pill link" href="./integrate.html">Use it on your site ↗</a>
 
     <div class="topbar-spacer"></div>
 
     <span class="pill" title="Supplier network URL">B · meridian_supply</span>
     <span class="pill" title="Freight network URL">C · riftline_freight</span>
   </header>
+
+  <!-- ================= WEDGE: what PolicyGuard is, in one line ================= -->
+  <section class="wedge" id="wedge" aria-label="What PolicyGuard adds">
+    <div class="wedge-copy">
+      <div class="wedge-kicker">A drop-in security layer for any Open Agentic Web site</div>
+      <p class="wedge-line">Wrap any site action in <b>one line</b> of JavaScript: a deterministic policy that can refuse, an untrusted-content firewall over every partner result, and an ECDSA-signed approval receipt anyone can verify offline.</p>
+      <div class="wedge-cta">
+        <button class="btn primary" id="wedge-try">Try it with no AI key ↓</button>
+        <a class="btn" href="./integrate.html">Use it on your site →</a>
+        <a class="btn ghost" href="./verify.html">Verify a receipt →</a>
+      </div>
+      <details>
+        <summary>Use it on your site — the whole integration</summary>
+        <pre class="wedge-code">import { withPolicyGuard, evaluatePolicyDocument, procurementPolicy } from './js/policy-guard.js';
+
+actions.register(withPolicyGuard(authorizeCommitment, {
+  sanitizeInput: ['summary', 'reference'],
+  gate: (args) => evaluatePolicyDocument(procurementPolicy(), { ...args, ...ceilings }),
+  receipt: true, keyPair, previous: () => ledgerHead(),
+  policy: procurementPolicy(),
+  evidence: (args) => ({ quote_digest: args.supplier_quote_digest }),
+}));</pre>
+      </details>
+    </div>
+    <div class="wedge-table" aria-label="What the spec gives and what PolicyGuard adds">
+      <div class="h">The MVP 0.3 spec gives you</div><div class="h adds">PolicyGuard adds</div>
+      <div class="c">Consent card before a partner call</div><div class="c adds">A refusal that cannot be talked out of</div>
+      <div class="c">Confirm dialog before an irreversible action</div><div class="c adds">A signed, chained receipt bound to policy and partner evidence</div>
+      <div class="c">Visitor key isolation</div><div class="c adds">Payloads stripped from tool results, vectors logged</div>
+    </div>
+  </section>
 
   <!-- ================= ZERO-KEY WORKBENCH (primary path, no AI key) ================= -->
   <section class="zk-band" id="zk-band" aria-label="Zero-key workbench">

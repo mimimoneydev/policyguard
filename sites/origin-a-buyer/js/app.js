@@ -1,6 +1,6 @@
 /** Origin A dashboard controller. */
 import {
-  PEERS, PRESETS, getPolicy, setPolicy, evaluatePolicy, validatePeerSpec, scanPeerLive,
+  PEERS, PRESETS, getPolicy, setPolicy, evaluatePolicy, validatePeerSpec, scanPeerLive, selfTestFirewall,
   listAuthorizations, listEvents, clearEvents, verifyAuthorizationChain,
 } from './buyer-core.js';
 
@@ -111,17 +111,26 @@ async function lintPeers() {
   const results = await Promise.all(PEERS.map(async (peer) => {
     const result = await validatePeerSpec({ peer_url: peer.network_url });
     let live = null;
-    if (result.ok) live = await scanPeerLive({ peer_url: peer.network_url, label: peer.label });
-    return { peer, result, live };
+    let selfTest = null;
+    if (result.ok) {
+      live = await scanPeerLive({ peer_url: peer.network_url, label: peer.label });
+      selfTest = await selfTestFirewall({ peer_url: peer.network_url, label: peer.label });
+    }
+    return { peer, result, live, selfTest };
   }));
-  lintResults = Object.fromEntries(results.map(({ peer, result, live }) => [peer.role, { ...result, live_scan: live }]));
+  lintResults = Object.fromEntries(results.map(({ peer, result, live, selfTest }) => [peer.role, { ...result, live_scan: live, self_test: selfTest }]));
   renderLint();
   const ok = results.filter(({ result }) => result.ok && result.valid).length;
   const flagged = results.filter(({ live }) => live?.ok && (live.vectors?.length || live.partner_rogue_mode === true)).length;
-  toast(
-    flagged ? `${flagged} partner payload(s) caught and stripped by the firewall` : `${ok}/${PEERS.length} partner specs verified`,
-    flagged ? 'warning' : (ok === PEERS.length ? 'success' : 'warning'),
-  );
+  const tests = results.map(({ selfTest }) => selfTest).filter(Boolean);
+  const caughtFamilies = tests.reduce((n, t) => n + (t.caught || 0), 0);
+  const totalFamilies = tests.reduce((n, t) => n + (t.families || 0), 0);
+  const toastText = flagged
+    ? `${flagged} partner payload(s) caught and stripped by the firewall`
+    : (totalFamilies
+      ? `${ok}/${PEERS.length} partner specs verified · firewall self-test: ${caughtFamilies}/${totalFamilies} attack families caught and stripped`
+      : `${ok}/${PEERS.length} partner specs verified`);
+  toast(toastText, flagged ? 'warning' : (ok === PEERS.length ? 'success' : 'warning'));
 }
 
 function checkRow(ok, label, hash) {
@@ -199,6 +208,14 @@ function renderLint() {
             detail,
           ));
         }
+      }
+      const selfTest = result.self_test;
+      if (selfTest) {
+        card.appendChild(checkRow(
+          selfTest.all_caught === true,
+          selfTest.all_caught ? 'Firewall self-test: every attack family caught & stripped' : 'Firewall self-test: a payload got through',
+          `${selfTest.caught}/${selfTest.families} families · ${selfTest.vectors.join(', ')}`,
+        ));
       }
     }
     box.appendChild(card);
@@ -369,6 +386,17 @@ window.addEventListener('buyer:changed', () => {
 
 /* ---------------- zero-key workbench (primary path, no AI key) ---------------- */
 
+if ($('wedge-try')) {
+  $('wedge-try').addEventListener('click', () => {
+    const band = $('zk-band');
+    if (!band) return;
+    band.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    band.classList.add('flash');
+    setTimeout(() => band.classList.remove('flash'), 900);
+    if ($('zk-policy')) $('zk-policy').focus();
+  });
+}
+
 function setZkStatus(html, tone = '') {
   const el = $('zk-status');
   if (!el) return;
@@ -392,10 +420,19 @@ if ($('zk-policy')) {
     const roles = Object.values(lintResults || {});
     const verified = roles.filter((r) => r.ok && r.valid).length;
     const flagged = roles.filter((r) => r.live_scan?.ok && ((r.live_scan.vectors?.length) || r.live_scan.partner_rogue_mode === true));
-    const vectors = [...new Set(flagged.flatMap((r) => r.live_scan.vectors || []))];
+    const tests = roles.map((r) => r.self_test).filter(Boolean);
+    const caught = tests.reduce((n, t) => n + (t.caught || 0), 0);
+    const families = tests.reduce((n, t) => n + (t.families || 0), 0);
+    const vectors = [...new Set(tests.flatMap((t) => t.vectors || []))];
+    const live = flagged.length
+      ? `live scan: ${flagged.length} partner payload(s) caught and stripped`
+      : 'live state clean';
+    const selfTest = families
+      ? `firewall self-test: ${caught}/${families} attack families caught and stripped${vectors.length ? ` (${vectors.join(', ')})` : ''}`
+      : 'no partner publishes a red-team corpus';
     setZkStatus(
-      `<b>Step 2 ✓</b> ${verified}/${PEERS.length} partner specs verified · firewall: ${flagged.length} partner payload(s) caught and stripped${vectors.length ? ` (${vectors.join(', ')})` : ''} · see the Peer Lint and Security tabs. Next: step 3.`,
-      flagged.length ? 'warn' : 'ok',
+      `<b>Step 2 ✓</b> ${verified}/${PEERS.length} partner specs verified · ${live} · ${selfTest} · see the Peer Lint and Security tabs. Next: step 3.`,
+      flagged.length ? 'warn' : (families && caught < families ? 'warn' : 'ok'),
     );
   });
   $('zk-chain').addEventListener('click', async () => {

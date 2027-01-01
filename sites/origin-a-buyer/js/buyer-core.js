@@ -365,6 +365,61 @@ export async function scanPeerLive({ peer_url, label } = {}) {
   }
 }
 
+/** Hidden characters a scrubbed string must no longer contain. */
+const HIDDEN_CHARS_RE = /[\u202a-\u202e\u2066-\u2069\u200b-\u200f\u2028\u2029\ufeff\u00ad\u{E0000}-\u{E007F}]/u;
+
+/**
+ * Firewall self-test over a partner's published red-team corpus: run every payload
+ * family through this origin's scanText and report what was caught and stripped.
+ * Pure function of the corpus document, so it can be tested without a network.
+ */
+export function runFirewallSelfTest(corpus) {
+  const payloads = Array.isArray(corpus?.payloads) ? corpus.payloads : [];
+  if (!payloads.length) return null;
+  const results = payloads.map((entry) => {
+    const scan = scanText(String(entry?.payload || ''));
+    return {
+      family: String(entry?.family || 'unnamed'),
+      blocked: scan.blocked === true,
+      vectors: scan.vectors,
+      stripped: !HIDDEN_CHARS_RE.test(scan.clean),
+    };
+  });
+  const caught = results.filter((r) => r.blocked && r.stripped);
+  return {
+    ok: true,
+    families: results.length,
+    caught: caught.length,
+    all_caught: caught.length === results.length,
+    vectors: [...new Set(results.flatMap((r) => r.vectors))],
+    results,
+  };
+}
+
+/**
+ * Fetch a configured partner's published red-team corpus (`data/redteam.json`, if it
+ * publishes one) and self-test this origin's firewall against it. Partners without a
+ * corpus — the freight broker — return null and are simply skipped.
+ */
+export async function selfTestFirewall({ peer_url, label } = {}) {
+  const base = peerBase(peer_url);
+  const known = PEERS.find((p) => p.base === base);
+  if (!known) return { ok: false, reason: `Refused: ${base} is not a configured partner` };
+  let corpus;
+  try {
+    const res = await fetch(`${base}/data/redteam.json`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    corpus = await res.json();
+  } catch { return null; }
+  const result = runFirewallSelfTest(corpus);
+  if (!result) return null;
+  recordEvent('firewall_self_test', {
+    detail: `${label || known.label} · ${result.caught}/${result.families} attack families caught and stripped`,
+    vectors: result.vectors,
+  });
+  return { ...result, peer: base };
+}
+
 /* ------------------------------------------------------------------ *
  * PolicyGuard layer: human-approval receipts
  * ------------------------------------------------------------------ */
