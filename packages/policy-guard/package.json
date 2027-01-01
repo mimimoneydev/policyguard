@@ -26,6 +26,15 @@
     "verifier"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mimimoneydev/policyguard.git",
+    "directory": "packages/policy-guard"
+  },
+  "homepage": "https://github.com/mimimoneydev/policyguard#readme",
+  "bugs": {
+    "url": "https://github.com/mimimoneydev/policyguard/issues"
+  },
   "engines": {
     "node": ">=18"
   },

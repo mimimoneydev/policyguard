@@ -25,6 +25,15 @@
     "zero-dependency"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mimimoneydev/policyguard.git",
+    "directory": "packages/agent-spec-lint"
+  },
+  "homepage": "https://github.com/mimimoneydev/policyguard#readme",
+  "bugs": {
+    "url": "https://github.com/mimimoneydev/policyguard/issues"
+  },
   "scripts": {
     "lint:spec": "node bin/spec-lint.mjs"
   },

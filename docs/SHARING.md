@@ -1,9 +1,11 @@
 # Sharing PolicyGuard with the community
 
 PolicyGuard is built to be shared: one zero-dependency file that any conformant
-Open Agentic Web site can adopt, plus a spec validator and the network builder. Nothing here
-has been pushed to a remote yet — this file lists the exact steps and the files that are
-ready for it.
+Open Agentic Web site can adopt, plus a spec validator and the network builder.
+
+**Status (2027-01-01):** the repository is public at
+<https://github.com/mimimoneydev/policyguard>. The two npm packages and the official-list
+PR are the remaining steps below (the PR waits for the three public origin URLs).
 
 ## What is ready to publish
 
@@ -11,7 +13,7 @@ ready for it.
 |---|---|---|
 | PolicyGuard layer (v2.1.0, zero deps, MIT) | `packages/policy-guard/` | npm package `policyguard-layer` (name checked free on 2027-01-01) |
 | Spec validator + CLI (v0.3.2, zero deps, MIT) | `packages/agent-spec-lint/` | npm package `open-agentic-web-spec-lint` (bins: `open-agentic-web-spec-lint`, `agent-spec-lint`; the plain name `agent-spec-lint` was taken by an unrelated package on 2026-12-29) |
-| Reference mesh (three origins + docs + tests) | repository root | public GitHub repository |
+| Reference mesh (three origins + docs + tests) | repository root | public GitHub repository — **live:** <https://github.com/mimimoneydev/policyguard> |
 | Network builder (vendored, Apache-2.0) | `tools/agentify/` | already in the repo, with `NOTICE.md` attribution |
 | Demo video | `PolicyGuard-Overview-1080p.mp4` | YouTube (public) |
 | Devpost write-up | `docs/DEVPOST.md` | Devpost submission form |
@@ -21,17 +23,20 @@ ready for it.
 `npm run pack:check` runs `npm pack --dry-run` for both packages and prints the file
 list that would be published.
 
-## 1 · Publish the repository
+## 1 · Publish the repository — done
+
+Live at <https://github.com/mimimoneydev/policyguard> (public, `main`). CI
+(`.github/workflows/ci.yml`) runs `npm run verify` and `npm run pack:check` on every
+push. The three origins under `sites/` deploy as independent static sites.
+
+To re-create it from scratch:
 
 ```bash
 git init -b main
 git add -A
 git commit -m "PolicyGuard: security layer for conformant agentic sites (MVP 0.3)"
-gh repo create policyguard --public --source=. --push      # or create it on github.com and push
+gh repo create policyguard --public --source=. --push
 ```
-
-CI (`.github/workflows/ci.yml`) runs `npm run verify` and `npm run pack:check` on every
-push. The three origins under `sites/` deploy as independent static sites.
 
 ## 2 · Publish the two npm packages
 

@@ -2,6 +2,8 @@
 
 **Open Agentic Web Challenge · MVP 0.3 (`worldwide-agentic-web-mvp-0.3`)**
 
+Repository: <https://github.com/mimimoneydev/policyguard> · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
+
 **PolicyGuard is a zero-dependency security layer for conformant Open Agentic Web sites** — one file (`policyguard-layer`, `packages/policy-guard/`) that any MVP 0.3 site can wrap around its own actions, demonstrated on a three-origin procurement mesh with a **zero-key workbench** anyone can try without an AI key.
 
 On top of the browser runtime's spec-mandated controls (the consent card before partner contact, the confirmation dialog before an irreversible action, key isolation), PolicyGuard adds:

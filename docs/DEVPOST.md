@@ -22,7 +22,7 @@ shown on a three-origin procurement mesh.
 - Freight + customs: `<freight-url>`
 - Offline receipt verifier: `<buyer-url>/verify.html`
 - Video (YouTube, public, < 2 min): `<youtube-url>`
-- Repository: `<repo-url>` · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
+- Repository: https://github.com/mimimoneydev/policyguard · npm: `policyguard-layer` · `open-agentic-web-spec-lint`
 - Otari account email: `<your Otari email>`
 
 ## Description
