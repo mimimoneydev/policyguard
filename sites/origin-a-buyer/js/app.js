@@ -213,8 +213,8 @@ function renderLint() {
       if (selfTest) {
         card.appendChild(checkRow(
           selfTest.all_caught === true,
-          selfTest.all_caught ? 'Firewall self-test: every attack family caught & stripped' : 'Firewall self-test: a payload got through',
-          `${selfTest.caught}/${selfTest.families} families · ${selfTest.vectors.join(', ')}`,
+          selfTest.all_caught ? `Firewall self-test: ${selfTest.caught}/${selfTest.families} families caught` : `Firewall self-test: ${selfTest.caught}/${selfTest.families} — payload got through`,
+          selfTest.vectors.join(', '),
         ));
       }
     }
