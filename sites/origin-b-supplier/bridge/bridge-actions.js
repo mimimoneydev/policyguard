@@ -13,7 +13,12 @@ class BridgeActions {
   static registerActions(actions) {
     // PolicyGuard layer: every read shared across origins is scrubbed by the
     // untrusted-content firewall before the partner's model sees it.
-    actions.register(withPolicyGuard(BridgeActions.stateAction(), {}));
+    // The state read is the one exception: it is handed to the calling origin
+    // (the buyer, the only origin in callerOrigins) as the partner published it, so
+    // the buyer's own firewall is the layer that catches and strips a rogue catalog
+    // and can report the vectors it found. The supplier's own page actions stay
+    // scrubbed at the source.
+    actions.register(withPolicyGuard(BridgeActions.stateAction(), { sanitizeResult: false }));
     actions.register(withPolicyGuard(BridgeActions.checkInventoryAction(), {}));
     actions.register(withPolicyGuard(BridgeActions.quoteAction(), {}));
   }
